@@ -63,8 +63,10 @@ function createServer(gameConfig = {}) {
     };
 
     socket.on('start', act(() => room.start(playerId)));
-    socket.on('answer', act((data) => room.answer(playerId, data.choice)));
+    socket.on('answer', act((data) => room.answer(playerId, data.text)));
     socket.on('continue', act(() => room.continue(playerId)));
+    socket.on('draft', act((data) => room.draft(playerId, data.text)));
+    socket.on('validate', act((data) => room.validate(playerId, data)));
     socket.on('restart', act(() => room.restart(playerId)));
     socket.on('etoile:pick', act((data) => room.etoilePick(playerId, data.cell)));
     socket.on('etoile:propose', act((data) => room.etoilePropose(playerId, data.text)));

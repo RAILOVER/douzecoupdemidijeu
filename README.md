@@ -11,16 +11,19 @@ Jeu de quiz multijoueur en français, jouable dans le navigateur, inspiré du fo
 ## Déroulement
 
 1. **Lobby** : un joueur crée une salle (code à 4 caractères), les autres la rejoignent. L'hôte lance.
-2. **Le Coup de Midi** puis **Coup par coup** : 6 questions enchaînées par manche, 15 s chacune,
-   sans correction. Pendant la manche on voit seulement « X/Y ont répondu ».
-   La difficulté augmente à chaque manche.
-3. **Récapitulatif** : réponses de chacun, scores, temps moyen. Le dernier tiers est éliminé
+2. **Le Coup de Midi** puis **Coup par coup** : 6 questions enchaînées par manche, 20 s chacune.
+   Chaque joueur **écrit** sa réponse (pas de choix multiples), sans correction.
+   Pendant la manche on voit seulement « X/Y ont répondu ». La difficulté augmente à chaque manche.
+3. **Correction par l'hôte** : en fin de manche, l'hôte (qui joue aussi) voit toutes les réponses écrites
+   et valide ou refuse chacune d'un clic. Tout le monde suit la correction en direct.
+   Les réponses proches de la bonne (accents, articles, petites fautes, nombres) sont pré-validées.
+4. **Récapitulatif** : réponses de chacun, scores, temps moyen. Le dernier tiers est éliminé
    (au moins 2 joueurs gardés). Égalité → le plus rapide en moyenne passe.
    Le nombre de manches est calculé automatiquement (ex. 8 → 5 → 3 → 2).
-4. **Le Coup Fatal** : duel des 2 finalistes sur 6 questions difficiles. Le gagnant devient **Maître de Midi**.
-5. **L'Étoile Mystérieuse** : le Maître répond seul ; chaque bonne réponse lui fait révéler une case-indice
+5. **Le Coup Fatal** : duel des 2 finalistes sur 6 questions difficiles. Le gagnant devient **Maître de Midi**.
+6. **L'Étoile Mystérieuse** : le Maître écrit ses réponses et l'hôte les valide en direct ; chaque bonne réponse lui fait révéler une case-indice
    d'une grille de 25. Il peut proposer une réponse à tout moment (3 essais). Les autres regardent en direct.
-6. **Podium** final. L'hôte peut relancer une partie dans la même salle.
+7. **Podium** final. L'hôte peut relancer une partie dans la même salle.
 
 Les éliminés, les déconnectés et les joueurs arrivés en cours de partie sont **spectateurs**.
 Un candidat qui se reconnecte en moins de 10 s garde sa place.
@@ -66,6 +69,8 @@ Remarque : sur le plan gratuit, le service s'endort après inactivité et les sa
 ## Questions
 
 Format de `server/questions.json` :
+
+La bonne réponse attendue est `choix[reponse]` ; les autres choix ne sont pas affichés.
 
 ```json
 { "id": 1, "categorie": "Histoire", "difficulte": "facile", "question": "…", "choix": ["A", "B", "C", "D"], "reponse": 2 }

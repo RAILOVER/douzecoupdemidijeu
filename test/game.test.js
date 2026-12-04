@@ -7,8 +7,10 @@ const { createServer } = require('../server/index');
 const FAST = {
   questionTimeMs: 300, betweenMs: 20, introMs: 20, recapMs: 60, questionsPerRound: 3, duelQuestions: 3,
   etoileQuestionTimeMs: 200, etoileChooseMs: 50, etoileFeedbackMs: 20, etoileFinalMs: 100,
-  etoileMaxQuestions: 6, disconnectGraceMs: 50,
+  etoileMaxQuestions: 6, disconnectGraceMs: 50, validationMs: 400, etoileValidateMs: 60,
 };
+
+const ANSWERS = ['Paris', '1789', 'Le cœur', 'Victor Hugo', 'Mars', '8'];
 
 async function setup() {
   const { server, io } = createServer(FAST);
@@ -26,11 +28,19 @@ function bot(url, name, { answer = true, onState } = {}) {
     b.last = st;
     if (onState) onState(st, b);
     if (!answer) return;
-    if (st.phase === 'question' && st.round.isParticipant && st.question.myChoice === null) {
-      setTimeout(() => s.emit('answer', { choice: Math.floor(Math.random() * 4) }), Math.random() * 60);
+    const guess = () => ANSWERS[Math.floor(Math.random() * ANSWERS.length)];
+    if (st.phase === 'question' && st.round.isParticipant && st.question.myAnswer === null) {
+      setTimeout(() => s.emit('answer', { text: guess() }), Math.random() * 60);
     }
+    if (st.phase === 'validation' && st.me.isHost && b.validatedRound !== st.validation.roundName) {
+      b.validatedRound = st.validation.roundName;
+      const a = st.validation.questions[0].answers[0];
+      s.emit('validate', { qi: 0, playerId: a.playerId, ok: !a.correct }, (r) => { b.lastValidate = { ...r, playerId: a.playerId, ok: !a.correct }; });
+      setTimeout(() => s.emit('continue'), 40);
+    }
+    if (st.phase === 'etoile' && st.me.isHost && st.etoile.sub === 'validate') s.emit('validate', { ok: Math.random() < 0.7 });
     if (st.phase === 'etoile' && st.etoile.isMaitre) {
-      if (st.etoile.sub === 'question') s.emit('answer', { choice: Math.floor(Math.random() * 4) });
+      if (st.etoile.sub === 'question') s.emit('answer', { text: guess() });
       if (st.etoile.sub === 'choose') s.emit('etoile:pick', { cell: st.etoile.cells.findIndex((c) => !c.revealed) });
     }
   });
@@ -63,6 +73,7 @@ test('partie complète à 8 joueurs : manches, coup fatal, étoile, podium', asy
 
   for (const st of all.filter((x) => x.phase === 'question')) {
     assert.strictEqual(st.question.reponse, undefined, 'pas de bonne réponse pendant la manche');
+    assert.strictEqual(st.question.choix, undefined, 'pas de choix multiples');
     assert.strictEqual(st.recap, undefined);
     assert.ok(!('score' in st.question));
   }
@@ -70,7 +81,20 @@ test('partie complète à 8 joueurs : manches, coup fatal, étoile, podium', asy
   for (const st of bots[0].states) if (st.phase === 'recap' && recaps[recaps.length - 1] !== st.recap.roundName) recaps.push(st.recap.roundName);
   // 8 → 5 → 3 → 2 : 3 manches éliminatoires puis le coup fatal
   assert.deepStrictEqual(recaps, ['Le Coup de Midi', 'Coup par coup · manche 2', 'Coup par coup · manche 3', 'Le Coup Fatal']);
+  // la correction de l'hôte est visible en direct par un autre joueur et compte dans le récap
+  const lv = bots[0].lastValidate;
+  assert.strictEqual(lv.error, null);
+  const seen = bots[5].states.filter((x) => x.phase === 'validation' && x.validation.roundName === 'Le Coup de Midi');
+  assert.ok(seen.length >= 2, 'les joueurs voient la correction');
+  const lastSeen = seen[seen.length - 1].validation.questions[0].answers.find((a) => a.playerId === lv.playerId);
+  assert.strictEqual(lastSeen.correct, lv.ok);
   const firstRecap = bots[0].states.find((x) => x.phase === 'recap').recap;
+  const row = firstRecap.rows.find((x) => x.id === lv.playerId);
+  assert.strictEqual(row.answers[0].correct, lv.ok);
+  assert.ok(firstRecap.rows.some((x) => x.answers.some((a) => typeof a.text === 'string')));
+  assert.strictEqual(typeof firstRecap.questions[0].reponse, 'string');
+  const denied = await bots[1].emit('validate', { qi: 0, playerId: lv.playerId, ok: true });
+  assert.ok(denied.error, 'seul l\'hôte corrige');
   assert.strictEqual(firstRecap.eliminatedNames.length, 3);
   assert.strictEqual(firstRecap.rows.length, 8);
   assert.ok(all.some((x) => x.phase === 'etoile' && x.etoile.isMaitre));

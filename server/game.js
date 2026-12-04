@@ -4,10 +4,13 @@ const QUESTIONS = require('./questions.json');
 const ETOILES = require('./etoiles.json');
 
 const DEFAULTS = {
-  questionTimeMs: 15000,
+  questionTimeMs: 20000,
   betweenMs: 1500,
   introMs: 4000,
   recapMs: 45000,
+  validationMs: 300000,
+  etoileValidateMs: 20000,
+  maxAnswerLength: 60,
   questionsPerRound: 6,
   duelQuestions: 6,
   etoileQuestionTimeMs: 20000,
@@ -86,6 +89,26 @@ function matchesEtoile(guess, etoile) {
     const c = normalize(cand);
     return g === c || levenshtein(g, c) <= Math.floor(c.length / 7);
   });
+}
+
+function numbersIn(s) {
+  return (String(s || '').replace(/(\d)[\s\u00a0\u202f](?=\d{3}\b)/g, '$1').match(/\d+(?:[.,]\d+)?/g) || [])
+    .map((n) => Number(n.replace(',', '.')));
+}
+
+// Pré-correction automatique d'une réponse écrite ; l'hôte a toujours le dernier mot.
+function matchesAnswer(text, expected) {
+  const g = normalize(text);
+  const c = normalize(expected);
+  if (!g || !c) return false;
+  const nc = numbersIn(expected);
+  if (nc.length) {
+    const ng = numbersIn(text);
+    return ng.length === nc.length && ng.every((n, i) => n === nc[i]);
+  }
+  if (g === c || levenshtein(g, c) <= Math.floor(c.length / 6)) return true;
+  const last = c.split(' ').pop();
+  return c.includes(' ') && last.length >= 4 && levenshtein(g, last) <= Math.floor(last.length / 6);
 }
 
 function cleanName(name, max) {
@@ -254,15 +277,7 @@ class Room {
     }
     const q = pool[Math.floor(Math.random() * pool.length)];
     this.used.add(q.id);
-    const order = shuffle([0, 1, 2, 3]);
-    return {
-      id: q.id,
-      categorie: q.categorie,
-      difficulte: q.difficulte,
-      question: q.question,
-      choix: order.map((i) => q.choix[i]),
-      reponse: order.indexOf(q.reponse),
-    };
+    return { id: q.id, categorie: q.categorie, difficulte: q.difficulte, question: q.question, reponse: q.choix[q.reponse] };
   }
 
   startRound() {
@@ -301,7 +316,7 @@ class Room {
   askQuestion() {
     const r = this.round;
     r.qi++;
-    this.q = { answers: new Map(), startedAt: Date.now() };
+    this.q = { answers: new Map(), drafts: new Map(), startedAt: Date.now() };
     this.phase = 'question';
     this.schedule(this.cfg.questionTimeMs, () => this.endQuestion());
     this.broadcast();
@@ -311,15 +326,23 @@ class Room {
     return this.round.participants.filter((id) => this.players.get(id)?.status === 'candidat');
   }
 
-  answer(playerId, choice) {
-    if (this.phase === 'etoile') return this.etoileAnswer(playerId, choice);
+  answer(playerId, rawText) {
+    if (this.phase === 'etoile') return this.etoileAnswer(playerId, rawText);
     if (this.phase !== 'question' || !this.q) return;
     if (!this.answering().includes(playerId) || this.q.answers.has(playerId)) return;
-    if (!Number.isInteger(choice) || choice < 0 || choice > 3) return;
-    this.q.answers.set(playerId, { choice, time: Date.now() - this.q.startedAt });
+    const text = cleanName(rawText, this.cfg.maxAnswerLength);
+    if (!text) return;
+    this.q.answers.set(playerId, { text, time: Date.now() - this.q.startedAt });
     this.touch();
     if (this.answering().every((id) => this.q.answers.has(id))) this.endQuestion();
     else this.broadcast();
+  }
+
+  // Brouillon envoyé pendant la frappe : retenu si le temps s'écoule avant l'envoi.
+  draft(playerId, rawText) {
+    const text = cleanName(rawText, this.cfg.maxAnswerLength);
+    if (this.phase === 'question' && this.q && this.answering().includes(playerId)) this.q.drafts.set(playerId, text);
+    else if (this.phase === 'etoile' && this.etoile?.sub === 'question' && playerId === this.maitreId) this.etoile.draft = text;
   }
 
   endQuestion() {
@@ -328,9 +351,12 @@ class Room {
     const question = r.questions[r.qi];
     for (const id of r.participants) {
       const a = this.q.answers.get(id);
+      const text = a ? a.text : this.q.drafts.get(id) || null;
+      const auto = !!text && matchesAnswer(text, question.reponse);
       r.results[id].push({
-        choice: a ? a.choice : null,
-        correct: !!a && a.choice === question.reponse,
+        text,
+        auto,
+        correct: auto,
         time: a ? Math.min(a.time, this.cfg.questionTimeMs) : this.cfg.questionTimeMs,
       });
     }
@@ -338,10 +364,44 @@ class Room {
     if (r.qi + 1 < r.questions.length) {
       this.phase = 'between';
       this.schedule(this.cfg.betweenMs, () => this.askQuestion());
-      this.broadcast();
     } else {
-      this.endRound();
+      this.phase = 'validation';
+      this.schedule(this.cfg.validationMs, () => this.endRound());
     }
+    this.broadcast();
+  }
+
+  // ---------- Correction par l'hôte ----------
+
+  validate(byId, data) {
+    if (byId !== this.hostId) return 'Seul l\'hôte corrige.';
+    if (this.phase === 'etoile') return this.etoileJudge(byId, !!data.ok);
+    if (this.phase !== 'validation') return 'Rien à corriger.';
+    const res = this.round.results[data.playerId];
+    const a = res && res[data.qi];
+    if (!a) return 'Réponse introuvable.';
+    a.correct = !!data.ok;
+    this.touch();
+    this.broadcast();
+    return null;
+  }
+
+  validationView() {
+    const r = this.round;
+    return {
+      roundName: r.name,
+      type: r.type,
+      questions: r.questions.map((q, qi) => ({
+        question: q.question,
+        reponse: q.reponse,
+        categorie: q.categorie,
+        answers: r.participants.map((id) => {
+          const a = r.results[id][qi];
+          return { playerId: id, name: this.players.get(id)?.name || '?', text: a.text, auto: a.auto, correct: a.correct };
+        }),
+      })),
+      scores: this.rankRound().map((x) => ({ id: x.id, name: this.players.get(x.id)?.name || '?', score: x.score, out: this.players.get(x.id)?.status !== 'candidat' })),
+    };
   }
 
   rankRound() {
@@ -384,7 +444,7 @@ class Room {
     this.recap = {
       roundName: r.name,
       type: r.type,
-      questions: r.questions.map((q) => ({ question: q.question, choix: q.choix, reponse: q.reponse, categorie: q.categorie, difficulte: q.difficulte })),
+      questions: r.questions.map((q) => ({ question: q.question, reponse: q.reponse, categorie: q.categorie, difficulte: q.difficulte })),
       rows: ranking.map((x, i) => {
         const p = this.players.get(x.id);
         return {
@@ -393,7 +453,7 @@ class Room {
           rank: i + 1,
           score: x.score,
           avgTime: Math.round(x.avgTime / 100) / 10,
-          answers: x.answers.map((a) => ({ choice: a.choice, correct: a.correct })),
+          answers: x.answers.map((a) => ({ text: a.text, correct: a.correct })),
           status: eliminated.includes(x.id) ? 'elimine' : p?.status === 'candidat' ? 'qualifie' : 'deconnecte',
         };
       }),
@@ -415,7 +475,8 @@ class Room {
 
   continue(byId) {
     if (byId !== this.hostId) return;
-    if (this.phase === 'recap') this.continueAfterRecap();
+    if (this.phase === 'validation') this.endRound();
+    else if (this.phase === 'recap') this.continueAfterRecap();
     else if (this.phase === 'etoile' && this.etoile?.sub === 'end') this.toPodium();
   }
 
@@ -500,19 +561,41 @@ class Room {
     this.broadcast();
   }
 
-  etoileAnswer(playerId, choice) {
+  etoileAnswer(playerId, rawText) {
     const e = this.etoile;
     if (!e || e.sub !== 'question' || playerId !== this.maitreId) return;
-    if (!Number.isInteger(choice) || choice < 0 || choice > 3) return;
-    this.etoileResolve(choice);
+    const text = cleanName(rawText, this.cfg.maxAnswerLength);
+    if (text) this.etoileResolve(text);
   }
 
-  etoileResolve(choice) {
+  etoileResolve(text) {
     const e = this.etoile;
     if (e.sub !== 'question') return;
-    const correct = choice === e.question.reponse;
-    e.answer = { choice, correct, reponse: e.question.reponse };
-    e.lastResult = correct ? 'correct' : choice === null ? 'temps' : 'faux';
+    const given = text || e.draft || null;
+    e.draft = null;
+    if (!given) {
+      e.answer = { text: null, correct: false, reponse: e.question.reponse };
+      return this.etoileApply(false, 'temps');
+    }
+    const auto = matchesAnswer(given, e.question.reponse);
+    e.answer = { text: given, auto, correct: auto, reponse: e.question.reponse };
+    e.sub = 'validate';
+    this.schedule(this.cfg.etoileValidateMs, () => this.etoileJudge(this.hostId, e.answer.auto));
+    this.touch();
+    this.broadcast();
+  }
+
+  etoileJudge(byId, ok) {
+    const e = this.etoile;
+    if (!e || e.sub !== 'validate' || byId !== this.hostId) return 'Rien à valider.';
+    e.answer.correct = ok;
+    this.etoileApply(ok, ok ? 'correct' : 'faux');
+    return null;
+  }
+
+  etoileApply(correct, result) {
+    const e = this.etoile;
+    e.lastResult = result;
     this.touch();
     if (correct) {
       e.correct++;
@@ -540,7 +623,7 @@ class Room {
 
   etoilePropose(playerId, text) {
     const e = this.etoile;
-    if (!e || playerId !== this.maitreId || !['question', 'choose', 'feedback', 'final'].includes(e.sub)) return;
+    if (!e || playerId !== this.maitreId || !['question', 'validate', 'choose', 'feedback', 'final'].includes(e.sub)) return;
     const guess = cleanName(text, 60);
     if (!guess) return;
     const ok = matchesEtoile(guess, e.item);
@@ -618,7 +701,7 @@ class Room {
       me: { id: p.id, name: p.name, status: p.status, isHost: p.id === this.hostId, late: p.late },
       hostId: this.hostId,
       players,
-      cfg: { questionTimeMs: this.cfg.questionTimeMs, etoileQuestionTimeMs: this.cfg.etoileQuestionTimeMs },
+      cfg: { questionTimeMs: this.cfg.questionTimeMs, etoileQuestionTimeMs: this.cfg.etoileQuestionTimeMs, maxAnswerLength: this.cfg.maxAnswerLength },
     };
     if (this.round && ['intro', 'question', 'between'].includes(this.phase)) {
       const r = this.round;
@@ -642,13 +725,13 @@ class Room {
           categorie: q.categorie,
           difficulte: q.difficulte,
           question: q.question,
-          choix: q.choix,
           answered: this.q.answers.size,
           expected: this.answering().length,
-          myChoice: mine ? mine.choice : null,
+          myAnswer: mine ? mine.text : null,
         };
       }
     }
+    if (this.phase === 'validation') view.validation = this.validationView();
     if (this.phase === 'recap') view.recap = this.recap;
     if (this.phase === 'etoile' && this.etoile) {
       const e = this.etoile;
@@ -666,7 +749,7 @@ class Room {
         lastResult: e.lastResult,
         lastRevealed: e.lastRevealed ?? null,
         proposals: e.proposals,
-        question: e.question ? { question: e.question.question, choix: e.question.choix, categorie: e.question.categorie, difficulte: e.question.difficulte } : null,
+        question: e.question ? { question: e.question.question, categorie: e.question.categorie, difficulte: e.question.difficulte } : null,
         answer: e.answer,
         result: e.result,
         reponse: end ? e.item.reponse : null,
@@ -696,4 +779,4 @@ function makeCode(existing) {
   }
 }
 
-module.exports = { Room, DEFAULTS, makeCode, eliminationCount, roundsNeeded, difficultyMix, normalize, matchesEtoile, QUESTIONS, ETOILES };
+module.exports = { Room, DEFAULTS, makeCode, eliminationCount, roundsNeeded, difficultyMix, normalize, matchesEtoile, matchesAnswer, QUESTIONS, ETOILES };

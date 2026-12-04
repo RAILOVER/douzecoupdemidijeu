@@ -3,9 +3,8 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const LETTERS = ['A', 'B', 'C', 'D'];
   const RING = 276.46;
-  const SCREENS = ['home', 'lobby', 'intro', 'question', 'between', 'recap', 'etoile', 'podium'];
+  const SCREENS = ['home', 'lobby', 'intro', 'question', 'between', 'validation', 'recap', 'etoile', 'podium'];
 
   const store = {
     get pid() {
@@ -27,6 +26,7 @@
   let clockOffset = 0;
   let renderedQuestionKey = null;
   let renderedEtoileKey = null;
+  let lastVal = {};
 
   // ---------- Utilitaires ----------
 
@@ -110,6 +110,25 @@
   $('btn-continue').onclick = () => socket.emit('continue');
   $('btn-et-continue').onclick = () => socket.emit('continue');
   $('btn-restart').onclick = () => socket.emit('restart');
+  $('btn-val-done').onclick = () => socket.emit('continue');
+
+  let draftTimer;
+  const sendDraft = (input) => {
+    clearTimeout(draftTimer);
+    draftTimer = setTimeout(() => socket.emit('draft', { text: input.value }), 250);
+  };
+  $('q-input').addEventListener('input', () => sendDraft($('q-input')));
+  $('et-ans').addEventListener('input', () => sendDraft($('et-ans')));
+  $('q-form').onsubmit = (e) => {
+    e.preventDefault();
+    const text = $('q-input').value.trim();
+    if (text) socket.emit('answer', { text });
+  };
+  $('et-ans-form').onsubmit = (e) => {
+    e.preventDefault();
+    const text = $('et-ans').value.trim();
+    if (text) socket.emit('answer', { text });
+  };
   $('et-form').onsubmit = (e) => {
     e.preventDefault();
     const text = $('et-guess').value.trim();
@@ -144,7 +163,7 @@
     role.classList.toggle('pill-spec', s.me.status !== 'candidat' && !isMaitre);
 
     const r = {
-      lobby: renderLobby, intro: renderIntro, question: renderQuestion, between: renderBetween,
+      lobby: renderLobby, intro: renderIntro, question: renderQuestion, between: renderBetween, validation: renderValidation,
       recap: renderRecap, etoile: renderEtoile, podium: renderPodium,
     }[s.phase];
     show(s.phase);
@@ -189,32 +208,61 @@
     $('q-cat').textContent = q.categorie;
     $('q-diff').textContent = q.difficulte;
     const key = `${r.number}-${q.num}`;
-    if (key !== renderedQuestionKey) {
+    const fresh = key !== renderedQuestionKey;
+    if (fresh) {
       renderedQuestionKey = key;
       $('q-text').textContent = q.question;
-      $('q-choices').innerHTML = q.choix
-        .map((c, i) => `<button class="choice" data-i="${i}"><span class="letter">${LETTERS[i]}</span><span>${esc(c)}</span></button>`)
-        .join('');
-      $('q-choices').querySelectorAll('.choice').forEach((b) => {
-        b.onclick = () => socket.emit('answer', { choice: Number(b.dataset.i) });
-      });
+      $('q-input').value = '';
     }
-    const can = r.isParticipant && q.myChoice === null;
-    $('q-choices').querySelectorAll('.choice').forEach((b) => {
-      const i = Number(b.dataset.i);
-      b.disabled = !can;
-      b.classList.toggle('selected', q.myChoice === i);
-      b.classList.toggle('dim', q.myChoice !== null && q.myChoice !== i);
-    });
+    const can = r.isParticipant && q.myAnswer === null;
+    $('q-form').classList.toggle('hidden', !can);
+    $('q-mine').classList.toggle('hidden', q.myAnswer === null);
+    $('q-mine').textContent = q.myAnswer !== null ? `Ta réponse : « ${q.myAnswer} »` : '';
+    if (can && fresh) setTimeout(() => $('q-input').focus(), 50);
     $('q-status').textContent = !r.isParticipant
       ? 'Mode spectateur'
-      : q.myChoice !== null ? 'Réponse enregistrée. Correction en fin de manche !' : '';
+      : q.myAnswer !== null ? 'Réponse enregistrée. Correction en fin de manche !' : '';
     $('q-answered').textContent = `${q.answered}/${q.expected} ont répondu`;
   }
 
   function renderBetween(s) {
     $('between-round').textContent = s.round.name;
     $('between-progress').textContent = `${s.round.qi + 1} / ${s.round.questionCount} questions jouées`;
+  }
+
+  function renderValidation(s) {
+    const v = s.validation;
+    const host = s.players.find((p) => p.isHost);
+    const isHost = s.me.isHost;
+    $('val-title').textContent = v.roundName;
+    $('val-hint').textContent = isHost
+      ? 'Clique sur une réponse pour la valider ou la refuser. Tout le monde voit tes choix en direct. Les réponses proches de la bonne sont pré-validées.'
+      : `${host ? host.name : 'L\'hôte'} corrige les réponses en direct…`;
+    $('val-scores').innerHTML = v.scores
+      .map((x) => `<li class="${x.out ? 'out' : ''}">${esc(x.name)}<b>${x.score}</b></li>`)
+      .join('');
+    const now = {};
+    $('val-list').innerHTML = v.questions
+      .map((q, qi) => `<div class="val-q"><h3>Q${qi + 1}. ${esc(q.question)}</h3><p class="expected">Réponse attendue : <b>${esc(q.reponse)}</b></p><div class="val-rows">${q.answers
+        .map((a) => {
+          const k = `${qi}:${a.playerId}`;
+          now[k] = a.correct;
+          const cls = `val-row ${a.correct ? 'ok' : 'ko'} ${a.text ? '' : 'empty'} ${k in lastVal && lastVal[k] !== a.correct ? 'flash' : ''}`;
+          const inner = `<span class="who">${esc(a.name)}</span><span class="txt">${a.text ? esc(a.text) : '<i>pas de réponse</i>'}</span><span class="verdict">${a.correct ? '✔' : '✘'}</span>`;
+          return isHost
+            ? `<button type="button" class="${cls}" data-qi="${qi}" data-pid="${esc(a.playerId)}" data-ok="${a.correct ? 1 : 0}" title="Cliquer pour ${a.correct ? 'refuser' : 'valider'}">${inner}</button>`
+            : `<div class="${cls}">${inner}</div>`;
+        })
+        .join('')}</div></div>`)
+      .join('');
+    lastVal = now;
+    if (isHost) {
+      $('val-list').querySelectorAll('button.val-row').forEach((b) => {
+        b.onclick = () => socket.emit('validate', { qi: Number(b.dataset.qi), playerId: b.dataset.pid, ok: b.dataset.ok !== '1' });
+      });
+    }
+    $('btn-val-done').classList.toggle('hidden', !isHost);
+    $('val-wait').textContent = isHost ? '' : 'Les éliminations seront annoncées quand l\'hôte aura terminé.';
   }
 
   function renderRecap(s) {
@@ -245,14 +293,14 @@
       const body = rc.rows
         .map((row) => `<tr class="${row.status} ${row.id === s.me.id ? 'me' : ''}">
           <td>${row.rank}</td><td class="name">${esc(row.name)}</td>
-          ${row.answers.map((a) => `<td><span class="mark ${a.choice === null ? 'none' : a.correct ? 'ok' : 'ko'}">${a.choice === null ? '–' : LETTERS[a.choice]}</span></td>`).join('')}
+          ${row.answers.map((a) => `<td><span class="mark txt ${a.text === null ? 'none' : a.correct ? 'ok' : 'ko'}" title="${esc(a.text || '')}">${a.text === null ? '–' : esc(a.text)}</span></td>`).join('')}
           ${rc.questions.slice(row.answers.length).map(() => '<td><span class="mark none">–</span></td>').join('')}
           <td><b>${row.score}</b>/${rc.questions.length}</td><td>${row.avgTime.toFixed(1)} s</td>
           <td><span class="status-tag ${row.status}">${labels[row.status]}</span></td></tr>`)
         .join('');
       table.innerHTML = head + body;
       $('recap-answers').innerHTML = rc.questions
-        .map((q) => `<li>${esc(q.question)}<br>→ <b>${LETTERS[q.reponse]}. ${esc(q.choix[q.reponse])}</b></li>`)
+        .map((q) => `<li>${esc(q.question)}<br>→ <b>${esc(q.reponse)}</b></li>`)
         .join('');
     }
     $('btn-continue').classList.toggle('hidden', !s.me.isHost);
@@ -291,59 +339,65 @@
 
     const status = $('et-status');
     const qText = $('et-q-text');
-    const choicesEl = $('et-choices');
+    const form = $('et-ans-form');
+    const judge = $('et-judge');
+    form.classList.add('hidden');
+    judge.classList.add('hidden');
     const qKey = e.question ? `${e.asked}` : null;
     if (e.sub === 'intro') {
       status.textContent = 'Présentation de l\'Étoile…';
       qText.textContent = 'Chaque bonne réponse permet de dévoiler une case-indice.';
-      choicesEl.innerHTML = '';
       renderedEtoileKey = null;
     } else if (e.sub === 'final') {
       status.textContent = 'Dernière chance !';
       qText.textContent = e.isMaitre ? 'Plus de questions : fais ta proposition finale.' : `${e.maitre} doit faire une proposition finale.`;
-      choicesEl.innerHTML = '';
       renderedEtoileKey = null;
     } else if (e.sub === 'end') {
       const msg = { trouve: `Bravo ! ${e.maitre} a trouvé l'Étoile Mystérieuse !`, echec: 'L\'Étoile reste mystérieuse…', abandon: 'Le Maître a quitté la partie.' }[e.result];
       status.textContent = msg;
       qText.innerHTML = `<div class="et-reveal">${esc(e.reponse)}</div>`;
-      choicesEl.innerHTML = '';
       renderedEtoileKey = null;
     } else if (e.question) {
       if (qKey !== renderedEtoileKey) {
         renderedEtoileKey = qKey;
         qText.textContent = e.question.question;
-        choicesEl.innerHTML = e.question.choix
-          .map((c, i) => `<button class="choice" data-i="${i}"><span class="letter">${LETTERS[i]}</span><span>${esc(c)}</span></button>`)
-          .join('');
-        choicesEl.querySelectorAll('.choice').forEach((b) => {
-          b.onclick = () => socket.emit('answer', { choice: Number(b.dataset.i) });
-        });
+        $('et-ans').value = '';
+        if (e.isMaitre) setTimeout(() => $('et-ans').focus(), 50);
       }
       const a = e.answer;
-      choicesEl.querySelectorAll('.choice').forEach((b) => {
-        const i = Number(b.dataset.i);
-        b.disabled = !e.isMaitre || e.sub !== 'question';
-        b.classList.toggle('good', !!a && i === a.reponse);
-        b.classList.toggle('bad', !!a && i === a.choice && !a.correct);
-        b.classList.toggle('dim', !!a && i !== a.reponse && i !== a.choice);
-      });
+      if (e.sub === 'question' && e.isMaitre) form.classList.remove('hidden');
+      if (a && e.sub !== 'question') {
+        judge.classList.remove('hidden');
+        const given = a.text ? `« ${esc(a.text)} »` : '<i>pas de réponse</i>';
+        const expected = `<p class="expected">Réponse attendue : <b>${esc(a.reponse)}</b></p>`;
+        if (e.sub === 'validate') {
+          judge.innerHTML = `<p class="given">${given}</p>${expected}${s.me.isHost
+            ? `<div class="row"><button type="button" class="btn btn-ok" data-ok="1">✔ Correct</button><button type="button" class="btn btn-ko" data-ok="0">✘ Faux</button></div><p class="suggest">Suggestion automatique : ${a.auto ? 'correct' : 'faux'}</p>`
+            : `<p class="suggest">${esc(s.players.find((p) => p.isHost)?.name || 'L\'hôte')} valide la réponse…</p>`}`;
+          judge.querySelectorAll('button').forEach((b) => {
+            b.onclick = () => socket.emit('validate', { ok: b.dataset.ok === '1' });
+          });
+        } else {
+          judge.innerHTML = `<p class="given">${a.correct ? '✔' : '✘'} ${given}</p>${expected}`;
+        }
+      }
       const who = e.isMaitre ? 'Choisis une case à dévoiler !' : `${e.maitre} choisit une case…`;
       status.textContent = e.sub === 'question'
         ? `Question ${e.asked}`
+        : e.sub === 'validate' ? 'Validation par l\'hôte…'
         : e.sub === 'choose' ? `Bonne réponse ! ${who}`
           : e.lastResult === 'correct' ? 'Case dévoilée !' : e.lastResult === 'temps' ? 'Temps écoulé…' : 'Mauvaise réponse…';
     } else {
       status.textContent = e.lastResult === 'correct' ? 'Case dévoilée !' : '';
     }
 
-    const canPropose = e.isMaitre && ['question', 'choose', 'feedback', 'final'].includes(e.sub);
+    const canPropose = e.isMaitre && ['question', 'validate', 'choose', 'feedback', 'final'].includes(e.sub);
     $('et-form').classList.toggle('hidden', !canPropose);
     $('et-proposals').innerHTML = e.proposals
       .map((p) => `<li class="${p.correct ? 'ok' : ''}">${p.correct ? '✔' : '✘'} « ${esc(p.text)} »</li>`)
       .join('');
     $('btn-et-continue').classList.toggle('hidden', !(e.sub === 'end' && s.me.isHost));
-    $('et-timer').classList.toggle('hidden', !['question', 'choose', 'final'].includes(e.sub));
+    $('et-timer').classList.toggle('hidden', !['question', 'validate', 'choose', 'final'].includes(e.sub));
   }
 
   function renderPodium(s) {

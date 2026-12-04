@@ -62,3 +62,18 @@ test('proposition de l\'étoile tolérante (accents, articles, petite faute)', (
   const t = ETOILES.find((x) => x.reponse === 'La tour Eiffel');
   assert.ok(matchesEtoile('la Tour Éiffel', t));
 });
+
+test('pré-correction des réponses écrites', () => {
+  const { matchesAnswer } = require('../server/game');
+  assert.ok(matchesAnswer('le coeur', 'Le cœur'));
+  assert.ok(matchesAnswer('Leonard de vinci', 'Léonard de Vinci'));
+  assert.ok(matchesAnswer('Hugo', 'Victor Hugo'));
+  assert.ok(matchesAnswer('Canbera', 'Canberra'));
+  assert.ok(matchesAnswer('90', '90 minutes'));
+  assert.ok(matchesAnswer('17h15', '17 h 15'));
+  assert.ok(matchesAnswer('300000', '300 000 km/s'));
+  assert.ok(matchesAnswer('42.195', '42,195 km'));
+  assert.ok(!matchesAnswer('1788', '1789'));
+  assert.ok(!matchesAnswer('Madrid', 'Lisbonne'));
+  assert.ok(!matchesAnswer('', 'Rome'));
+});

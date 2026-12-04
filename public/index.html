@@ -59,9 +59,9 @@
       <details class="card rules">
         <summary>Règles du jeu</summary>
         <ol>
-          <li><b>Le Coup de Midi</b> puis <b>Coup par coup</b> : des questions s'enchaînent (15 s chacune), sans correction. À la fin de chaque manche, le dernier tiers est éliminé. Égalité : le plus rapide passe.</li>
+          <li><b>Le Coup de Midi</b> puis <b>Coup par coup</b> : des questions s'enchaînent (20 s chacune) : chacun <b>écrit</b> sa réponse, sans correction. À la fin de la manche, l'<b>hôte</b> passe les réponses en revue et valide ou refuse chacune, sous les yeux de tous. Puis le dernier tiers est éliminé. Égalité : le plus rapide passe.</li>
           <li><b>Le Coup Fatal</b> : duel entre les 2 finalistes sur des questions difficiles. Le gagnant devient <b>Maître de Midi</b>.</li>
-          <li><b>L'Étoile Mystérieuse</b> : le Maître répond seul ; chaque bonne réponse lui permet de dévoiler une case-indice. Il peut proposer une réponse à tout moment (3 essais).</li>
+          <li><b>L'Étoile Mystérieuse</b> : le Maître écrit ses réponses, l'hôte les valide ; chaque bonne réponse lui permet de dévoiler une case-indice. Il peut proposer une réponse à tout moment (3 essais).</li>
           <li>Les éliminés deviennent spectateurs et suivent la partie en direct.</li>
         </ol>
       </details>
@@ -89,7 +89,11 @@
       </div>
       <div class="q-meta"><span id="q-cat" class="tag"></span><span id="q-diff" class="tag tag-diff"></span></div>
       <h2 id="q-text" class="q-text"></h2>
-      <div id="q-choices" class="choices"></div>
+      <form id="q-form" class="answer-form" autocomplete="off">
+        <input id="q-input" maxlength="60" placeholder="Écris ta réponse…" autocapitalize="off" spellcheck="false" />
+        <button class="btn btn-orange" type="submit">Valider</button>
+      </form>
+      <p id="q-mine" class="q-mine hidden"></p>
       <div class="q-foot">
         <p id="q-status" class="q-status"></p>
         <p id="q-answered" class="q-answered"></p>
@@ -101,6 +105,19 @@
       <p id="between-round" class="kicker"></p>
       <h2 class="between-title">Question suivante…</h2>
       <p id="between-progress" class="muted"></p>
+    </section>
+
+    <!-- Correction par l'hôte -->
+    <section id="screen-validation" class="screen hidden">
+      <p class="kicker">Correction en direct</p>
+      <h1 id="val-title" class="round-title small"></h1>
+      <p id="val-hint" class="muted center"></p>
+      <ul id="val-scores" class="val-scores"></ul>
+      <div id="val-list" class="val-list"></div>
+      <div class="recap-foot">
+        <button id="btn-val-done" class="btn btn-orange btn-big hidden">Terminer la correction</button>
+        <p id="val-wait" class="muted"></p>
+      </div>
     </section>
 
     <!-- Récapitulatif -->
@@ -147,7 +164,11 @@
               </div>
             </div>
             <h3 id="et-q-text" class="et-q-text"></h3>
-            <div id="et-choices" class="choices choices-compact"></div>
+            <form id="et-ans-form" class="answer-form hidden" autocomplete="off">
+              <input id="et-ans" maxlength="60" placeholder="Ta réponse…" autocapitalize="off" spellcheck="false" />
+              <button class="btn btn-orange" type="submit">Répondre</button>
+            </form>
+            <div id="et-judge" class="et-judge hidden"></div>
           </div>
           <form id="et-form" class="card et-form hidden" autocomplete="off">
             <label for="et-guess">Proposer une réponse</label>
