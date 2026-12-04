@@ -1,0 +1,22 @@
+{
+  "name": "quiz-game",
+  "version": "1.0.0",
+  "description": "Jeu de quiz multijoueur en français inspiré du format des 12 Coups de Midi (2 à 20+ joueurs)",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.22.3",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
+  }
+}

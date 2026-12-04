@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22 fill=%22%23ff8a00%22%3E★%3C/text%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Le Quiz de Midi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="stage-lights"></div>
+
+  <header id="topbar" class="topbar hidden">
+    <div class="brand-mini">Quiz <span>de Midi</span></div>
+    <div class="topbar-info">
+      <span id="tb-code" class="pill"></span>
+      <span id="tb-counts" class="pill pill-dim"></span>
+      <span id="tb-role" class="pill"></span>
+    </div>
+    <button id="btn-leave" class="btn btn-ghost btn-small">Quitter</button>
+  </header>
+
+  <main id="app">
+    <!-- Accueil -->
+    <section id="screen-home" class="screen">
+      <div class="logo">
+        <div class="logo-sun">12</div>
+        <h1>Le Quiz <span>de Midi</span></h1>
+        <p class="tagline">Le jeu de culture générale multijoueur, de 2 à 20 candidats et plus</p>
+      </div>
+      <div class="card home-card">
+        <label for="in-name">Ton pseudo</label>
+        <input id="in-name" maxlength="16" placeholder="ex. Camille" autocomplete="off" />
+        <button id="btn-create" class="btn btn-orange">Créer une salle</button>
+        <div class="sep"><span>ou</span></div>
+        <div class="join-row">
+          <input id="in-code" maxlength="4" placeholder="CODE" autocomplete="off" class="code-input" />
+          <button id="btn-join" class="btn btn-blue">Rejoindre</button>
+        </div>
+        <p id="home-error" class="error"></p>
+      </div>
+    </section>
+
+    <!-- Lobby -->
+    <section id="screen-lobby" class="screen hidden">
+      <div class="lobby-head">
+        <p class="label">Code de la salle</p>
+        <div id="lobby-code" class="big-code"></div>
+        <button id="btn-copy" class="btn btn-ghost btn-small">Copier le lien d'invitation</button>
+      </div>
+      <div class="card">
+        <h2>Candidats <span id="lobby-count" class="badge"></span></h2>
+        <ul id="lobby-players" class="chips"></ul>
+        <p id="lobby-plan" class="plan"></p>
+        <button id="btn-start" class="btn btn-orange btn-big hidden">Lancer la partie</button>
+        <p id="lobby-wait" class="muted"></p>
+        <p id="lobby-error" class="error"></p>
+      </div>
+      <details class="card rules">
+        <summary>Règles du jeu</summary>
+        <ol>
+          <li><b>Le Coup de Midi</b> puis <b>Coup par coup</b> : des questions s'enchaînent (15 s chacune), sans correction. À la fin de chaque manche, le dernier tiers est éliminé. Égalité : le plus rapide passe.</li>
+          <li><b>Le Coup Fatal</b> : duel entre les 2 finalistes sur des questions difficiles. Le gagnant devient <b>Maître de Midi</b>.</li>
+          <li><b>L'Étoile Mystérieuse</b> : le Maître répond seul ; chaque bonne réponse lui permet de dévoiler une case-indice. Il peut proposer une réponse à tout moment (3 essais).</li>
+          <li>Les éliminés deviennent spectateurs et suivent la partie en direct.</li>
+        </ol>
+      </details>
+    </section>
+
+    <!-- Intro de manche -->
+    <section id="screen-intro" class="screen hidden">
+      <p id="intro-kicker" class="kicker"></p>
+      <h1 id="intro-title" class="round-title"></h1>
+      <p id="intro-sub" class="intro-sub"></p>
+      <div id="intro-count" class="intro-count"></div>
+    </section>
+
+    <!-- Question -->
+    <section id="screen-question" class="screen hidden">
+      <div class="q-head">
+        <div>
+          <p id="q-round" class="kicker"></p>
+          <p id="q-num" class="q-num"></p>
+        </div>
+        <div class="timer" id="q-timer">
+          <svg viewBox="0 0 100 100"><circle class="t-bg" cx="50" cy="50" r="44" /><circle class="t-fg" id="q-timer-ring" cx="50" cy="50" r="44" /></svg>
+          <span id="q-timer-text"></span>
+        </div>
+      </div>
+      <div class="q-meta"><span id="q-cat" class="tag"></span><span id="q-diff" class="tag tag-diff"></span></div>
+      <h2 id="q-text" class="q-text"></h2>
+      <div id="q-choices" class="choices"></div>
+      <div class="q-foot">
+        <p id="q-status" class="q-status"></p>
+        <p id="q-answered" class="q-answered"></p>
+      </div>
+    </section>
+
+    <!-- Entre deux questions -->
+    <section id="screen-between" class="screen hidden">
+      <p id="between-round" class="kicker"></p>
+      <h2 class="between-title">Question suivante…</h2>
+      <p id="between-progress" class="muted"></p>
+    </section>
+
+    <!-- Récapitulatif -->
+    <section id="screen-recap" class="screen hidden">
+      <p class="kicker">Fin de manche</p>
+      <h1 id="recap-title" class="round-title small"></h1>
+      <div id="recap-elim" class="elim-board"></div>
+      <div class="card table-card">
+        <div class="table-wrap"><table id="recap-table" class="recap-table"></table></div>
+      </div>
+      <details class="card" id="recap-answers-box">
+        <summary>Voir les bonnes réponses</summary>
+        <ol id="recap-answers" class="answers-list"></ol>
+      </details>
+      <div class="recap-foot">
+        <button id="btn-continue" class="btn btn-orange btn-big hidden"></button>
+        <p id="recap-wait" class="muted"></p>
+      </div>
+    </section>
+
+    <!-- Étoile Mystérieuse -->
+    <section id="screen-etoile" class="screen hidden">
+      <div class="etoile-head">
+        <p class="kicker">L'Étoile Mystérieuse</p>
+        <h2 id="et-title"></h2>
+        <p id="et-sub" class="muted"></p>
+      </div>
+      <div class="etoile-layout">
+        <div class="star-wrap">
+          <div id="et-grid" class="star-grid"></div>
+        </div>
+        <div class="etoile-side">
+          <div class="et-stats">
+            <div><b id="et-asked"></b><span>questions</span></div>
+            <div><b id="et-revealed"></b><span>cases dévoilées</span></div>
+            <div><b id="et-attempts"></b><span>essais restants</span></div>
+          </div>
+          <div class="card et-panel">
+            <div class="et-panel-head">
+              <p id="et-status" class="et-status"></p>
+              <div class="timer timer-small" id="et-timer">
+                <svg viewBox="0 0 100 100"><circle class="t-bg" cx="50" cy="50" r="44" /><circle class="t-fg" id="et-timer-ring" cx="50" cy="50" r="44" /></svg>
+                <span id="et-timer-text"></span>
+              </div>
+            </div>
+            <h3 id="et-q-text" class="et-q-text"></h3>
+            <div id="et-choices" class="choices choices-compact"></div>
+          </div>
+          <form id="et-form" class="card et-form hidden" autocomplete="off">
+            <label for="et-guess">Proposer une réponse</label>
+            <div class="join-row">
+              <input id="et-guess" maxlength="60" placeholder="Qui ou quoi se cache derrière l'étoile ?" />
+              <button class="btn btn-orange" type="submit">Proposer</button>
+            </div>
+          </form>
+          <ul id="et-proposals" class="proposals"></ul>
+          <button id="btn-et-continue" class="btn btn-orange btn-big hidden">Voir le podium</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Podium -->
+    <section id="screen-podium" class="screen hidden">
+      <p class="kicker">Fin de la partie</p>
+      <h1 id="pod-title" class="round-title small"></h1>
+      <p id="pod-etoile" class="pod-etoile"></p>
+      <div id="pod-blocks" class="podium"></div>
+      <div class="card">
+        <ol id="pod-list" class="pod-list"></ol>
+      </div>
+      <button id="btn-restart" class="btn btn-orange btn-big hidden">Rejouer avec cette salle</button>
+      <p id="pod-wait" class="muted"></p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

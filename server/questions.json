@@ -1,0 +1,2719 @@
+[
+ {
+  "id": 1,
+  "categorie": "Histoire",
+  "difficulte": "facile",
+  "question": "En quelle année a eu lieu la prise de la Bastille ?",
+  "choix": [
+   "1789",
+   "1776",
+   "1792",
+   "1815"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 2,
+  "categorie": "Histoire",
+  "difficulte": "facile",
+  "question": "Quel roi de France était surnommé le « Roi-Soleil » ?",
+  "choix": [
+   "François Ier",
+   "Louis XIV",
+   "Henri IV",
+   "Louis XVI"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 3,
+  "categorie": "Histoire",
+  "difficulte": "facile",
+  "question": "Quel empereur français a fini sa vie en exil sur l'île de Sainte-Hélène ?",
+  "choix": [
+   "Napoléon Ier",
+   "Louis XVIII",
+   "Napoléon III",
+   "Charlemagne"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 4,
+  "categorie": "Histoire",
+  "difficulte": "facile",
+  "question": "En quelle année a pris fin la Seconde Guerre mondiale ?",
+  "choix": [
+   "1944",
+   "1945",
+   "1918",
+   "1950"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 5,
+  "categorie": "Histoire",
+  "difficulte": "facile",
+  "question": "Quelle héroïne française a été brûlée à Rouen en 1431 ?",
+  "choix": [
+   "Marie Curie",
+   "Aliénor d'Aquitaine",
+   "Catherine de Médicis",
+   "Jeanne d'Arc"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 6,
+  "categorie": "Histoire",
+  "difficulte": "facile",
+  "question": "Qui a été le premier homme à marcher sur la Lune ?",
+  "choix": [
+   "Youri Gagarine",
+   "Neil Armstrong",
+   "Buzz Aldrin",
+   "John Glenn"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 7,
+  "categorie": "Histoire",
+  "difficulte": "facile",
+  "question": "Quel mur est tombé en 1989 ?",
+  "choix": [
+   "La Grande Muraille",
+   "Le mur des Lamentations",
+   "Le mur de Berlin",
+   "Le mur d'Hadrien"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 8,
+  "categorie": "Histoire",
+  "difficulte": "facile",
+  "question": "Quelle civilisation a construit les pyramides de Gizeh ?",
+  "choix": [
+   "Les Grecs",
+   "Les Mayas",
+   "Les Égyptiens",
+   "Les Romains"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 9,
+  "categorie": "Histoire",
+  "difficulte": "facile",
+  "question": "Quel jour célèbre-t-on la fête nationale française ?",
+  "choix": [
+   "Le 1er mai",
+   "Le 11 novembre",
+   "Le 14 juillet",
+   "Le 8 mai"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 10,
+  "categorie": "Histoire",
+  "difficulte": "moyen",
+  "question": "En quelle année Christophe Colomb a-t-il atteint l'Amérique ?",
+  "choix": [
+   "1515",
+   "1610",
+   "1453",
+   "1492"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 11,
+  "categorie": "Histoire",
+  "difficulte": "moyen",
+  "question": "Quel roi de France a été guillotiné en 1793 ?",
+  "choix": [
+   "Louis-Philippe",
+   "Charles X",
+   "Louis XV",
+   "Louis XVI"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 12,
+  "categorie": "Histoire",
+  "difficulte": "moyen",
+  "question": "À quelle bataille de 1515 est associé François Ier ?",
+  "choix": [
+   "Alésia",
+   "Austerlitz",
+   "Waterloo",
+   "Marignan"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 13,
+  "categorie": "Histoire",
+  "difficulte": "moyen",
+  "question": "Qui fut le premier président de la Ve République ?",
+  "choix": [
+   "Charles de Gaulle",
+   "René Coty",
+   "Vincent Auriol",
+   "Georges Pompidou"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 14,
+  "categorie": "Histoire",
+  "difficulte": "moyen",
+  "question": "Quel chef gaulois s'est rendu à Jules César après le siège d'Alésia ?",
+  "choix": [
+   "Astérix",
+   "Vercingétorix",
+   "Brennus",
+   "Ambiorix"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 15,
+  "categorie": "Histoire",
+  "difficulte": "moyen",
+  "question": "En quelle année les Françaises ont-elles voté pour la première fois ?",
+  "choix": [
+   "1968",
+   "1945",
+   "1936",
+   "1919"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 16,
+  "categorie": "Histoire",
+  "difficulte": "moyen",
+  "question": "Quel traité signé en 1919 a mis fin à la Première Guerre mondiale avec l'Allemagne ?",
+  "choix": [
+   "Le traité de Versailles",
+   "Le traité de Rome",
+   "Le traité de Maastricht",
+   "Le traité de Westphalie"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 17,
+  "categorie": "Histoire",
+  "difficulte": "moyen",
+  "question": "Quelle ville était la capitale de l'Empire byzantin ?",
+  "choix": [
+   "Constantinople",
+   "Athènes",
+   "Rome",
+   "Alexandrie"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 18,
+  "categorie": "Histoire",
+  "difficulte": "moyen",
+  "question": "Qui est le principal rédacteur de la Déclaration d'indépendance des États-Unis ?",
+  "choix": [
+   "George Washington",
+   "Abraham Lincoln",
+   "Benjamin Franklin",
+   "Thomas Jefferson"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 19,
+  "categorie": "Histoire",
+  "difficulte": "moyen",
+  "question": "Quel paquebot a coulé lors de son voyage inaugural en 1912 ?",
+  "choix": [
+   "Le Titanic",
+   "Le Queen Mary",
+   "Le Normandie",
+   "Le Lusitania"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 20,
+  "categorie": "Histoire",
+  "difficulte": "moyen",
+  "question": "Qui a été le premier être humain à voyager dans l'espace ?",
+  "choix": [
+   "Youri Gagarine",
+   "Alan Shepard",
+   "Neil Armstrong",
+   "John Glenn"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 21,
+  "categorie": "Histoire",
+  "difficulte": "moyen",
+  "question": "Quel roi des Francs a été couronné empereur en l'an 800 ?",
+  "choix": [
+   "Charles Martel",
+   "Clovis",
+   "Charlemagne",
+   "Pépin le Bref"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 22,
+  "categorie": "Histoire",
+  "difficulte": "moyen",
+  "question": "Quelle guerre a opposé le Nord et le Sud des États-Unis de 1861 à 1865 ?",
+  "choix": [
+   "La guerre de Sécession",
+   "La guerre de 1812",
+   "La guerre du Mexique",
+   "La guerre d'indépendance"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 23,
+  "categorie": "Histoire",
+  "difficulte": "moyen",
+  "question": "En quelle année les pièces et billets en euros sont-ils entrés en circulation ?",
+  "choix": [
+   "1999",
+   "2002",
+   "2004",
+   "2000"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 24,
+  "categorie": "Histoire",
+  "difficulte": "moyen",
+  "question": "Qui était président de la République française en mai 1968 ?",
+  "choix": [
+   "François Mitterrand",
+   "Valéry Giscard d'Estaing",
+   "Georges Pompidou",
+   "Charles de Gaulle"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 25,
+  "categorie": "Histoire",
+  "difficulte": "difficile",
+  "question": "En quelle année Henri IV a-t-il signé l'édit de Nantes ?",
+  "choix": [
+   "1685",
+   "1610",
+   "1572",
+   "1598"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 26,
+  "categorie": "Histoire",
+  "difficulte": "difficile",
+  "question": "Quel roi a révoqué l'édit de Nantes en 1685 ?",
+  "choix": [
+   "Louis XIV",
+   "Louis XV",
+   "Louis XIII",
+   "Henri IV"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 27,
+  "categorie": "Histoire",
+  "difficulte": "difficile",
+  "question": "Quelle dynastie a régné sur la Chine de 1368 à 1644 ?",
+  "choix": [
+   "Les Han",
+   "Les Tang",
+   "Les Qing",
+   "Les Ming"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 28,
+  "categorie": "Histoire",
+  "difficulte": "difficile",
+  "question": "Qui était le dernier tsar de Russie ?",
+  "choix": [
+   "Alexandre III",
+   "Ivan IV",
+   "Pierre le Grand",
+   "Nicolas II"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 29,
+  "categorie": "Histoire",
+  "difficulte": "difficile",
+  "question": "En quelle année a eu lieu la bataille d'Hastings ?",
+  "choix": [
+   "987",
+   "1415",
+   "1066",
+   "1215"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 30,
+  "categorie": "Histoire",
+  "difficulte": "difficile",
+  "question": "Quelle reine d'Égypte était l'épouse du pharaon Akhenaton ?",
+  "choix": [
+   "Néfertari",
+   "Hatchepsout",
+   "Cléopâtre",
+   "Néfertiti"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 31,
+  "categorie": "Histoire",
+  "difficulte": "difficile",
+  "question": "Quel texte anglais de 1215 limite pour la première fois le pouvoir royal ?",
+  "choix": [
+   "L'Habeas Corpus",
+   "La Magna Carta",
+   "Le Bill of Rights",
+   "Le Domesday Book"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 32,
+  "categorie": "Histoire",
+  "difficulte": "difficile",
+  "question": "Quel général carthaginois a traversé les Alpes avec des éléphants ?",
+  "choix": [
+   "Scipion",
+   "Hannibal",
+   "Hamilcar",
+   "Hasdrubal"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 33,
+  "categorie": "Histoire",
+  "difficulte": "difficile",
+  "question": "En quelle année a été proclamée la Commune de Paris ?",
+  "choix": [
+   "1871",
+   "1870",
+   "1848",
+   "1830"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 34,
+  "categorie": "Histoire",
+  "difficulte": "difficile",
+  "question": "Quel président a fait abolir la peine de mort en France en 1981 ?",
+  "choix": [
+   "François Mitterrand",
+   "Valéry Giscard d'Estaing",
+   "Jacques Chirac",
+   "Georges Pompidou"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 35,
+  "categorie": "Géographie",
+  "difficulte": "facile",
+  "question": "Quelle est la capitale de l'Italie ?",
+  "choix": [
+   "Naples",
+   "Venise",
+   "Rome",
+   "Milan"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 36,
+  "categorie": "Géographie",
+  "difficulte": "facile",
+  "question": "Quel est le plus long fleuve de France ?",
+  "choix": [
+   "La Seine",
+   "La Garonne",
+   "La Loire",
+   "Le Rhône"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 37,
+  "categorie": "Géographie",
+  "difficulte": "facile",
+  "question": "Sur quel continent se trouve le Kenya ?",
+  "choix": [
+   "L'Océanie",
+   "L'Afrique",
+   "L'Amérique du Sud",
+   "L'Asie"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 38,
+  "categorie": "Géographie",
+  "difficulte": "facile",
+  "question": "Quelle est la capitale de l'Espagne ?",
+  "choix": [
+   "Valence",
+   "Madrid",
+   "Barcelone",
+   "Séville"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 39,
+  "categorie": "Géographie",
+  "difficulte": "facile",
+  "question": "Quel océan borde la côte ouest de la France ?",
+  "choix": [
+   "L'océan Arctique",
+   "L'océan Indien",
+   "L'océan Atlantique",
+   "L'océan Pacifique"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 40,
+  "categorie": "Géographie",
+  "difficulte": "facile",
+  "question": "Quel est le plus grand pays du monde par la superficie ?",
+  "choix": [
+   "Les États-Unis",
+   "La Russie",
+   "La Chine",
+   "Le Canada"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 41,
+  "categorie": "Géographie",
+  "difficulte": "facile",
+  "question": "Quelle est la capitale du Japon ?",
+  "choix": [
+   "Kyoto",
+   "Tokyo",
+   "Séoul",
+   "Osaka"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 42,
+  "categorie": "Géographie",
+  "difficulte": "facile",
+  "question": "Quelle est la capitale de l'Allemagne ?",
+  "choix": [
+   "Hambourg",
+   "Francfort",
+   "Munich",
+   "Berlin"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 43,
+  "categorie": "Géographie",
+  "difficulte": "facile",
+  "question": "Quelle est la plus haute montagne du monde ?",
+  "choix": [
+   "Le mont Blanc",
+   "Le K2",
+   "Le Kilimandjaro",
+   "L'Everest"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 44,
+  "categorie": "Géographie",
+  "difficulte": "facile",
+  "question": "Quel pays a la forme d'une botte ?",
+  "choix": [
+   "L'Italie",
+   "La Grèce",
+   "Le Portugal",
+   "La Croatie"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 45,
+  "categorie": "Géographie",
+  "difficulte": "facile",
+  "question": "Quelle est la capitale du Portugal ?",
+  "choix": [
+   "Lisbonne",
+   "Porto",
+   "Faro",
+   "Coimbra"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 46,
+  "categorie": "Géographie",
+  "difficulte": "moyen",
+  "question": "Quelle est la capitale de l'Australie ?",
+  "choix": [
+   "Canberra",
+   "Melbourne",
+   "Perth",
+   "Sydney"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 47,
+  "categorie": "Géographie",
+  "difficulte": "moyen",
+  "question": "Quel est le plus haut sommet des Alpes ?",
+  "choix": [
+   "La Jungfrau",
+   "Le mont Rose",
+   "Le Cervin",
+   "Le mont Blanc"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 48,
+  "categorie": "Géographie",
+  "difficulte": "moyen",
+  "question": "Quel est le plus grand désert chaud du monde ?",
+  "choix": [
+   "Le Gobi",
+   "Le Sahara",
+   "Le Kalahari",
+   "L'Atacama"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 49,
+  "categorie": "Géographie",
+  "difficulte": "moyen",
+  "question": "Avec combien de pays la France métropolitaine partage-t-elle une frontière terrestre ?",
+  "choix": [
+   "8",
+   "6",
+   "9",
+   "7"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 50,
+  "categorie": "Géographie",
+  "difficulte": "moyen",
+  "question": "Quelle est la capitale du Canada ?",
+  "choix": [
+   "Toronto",
+   "Vancouver",
+   "Montréal",
+   "Ottawa"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 51,
+  "categorie": "Géographie",
+  "difficulte": "moyen",
+  "question": "Quel fleuve traverse Le Caire ?",
+  "choix": [
+   "Le Congo",
+   "Le Niger",
+   "L'Euphrate",
+   "Le Nil"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 52,
+  "categorie": "Géographie",
+  "difficulte": "moyen",
+  "question": "Dans quel pays se trouve le Machu Picchu ?",
+  "choix": [
+   "La Bolivie",
+   "Le Mexique",
+   "Le Pérou",
+   "Le Chili"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 53,
+  "categorie": "Géographie",
+  "difficulte": "moyen",
+  "question": "Quelle mer sépare l'Europe de l'Afrique ?",
+  "choix": [
+   "La Méditerranée",
+   "La mer Rouge",
+   "La mer Baltique",
+   "La mer Noire"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 54,
+  "categorie": "Géographie",
+  "difficulte": "moyen",
+  "question": "Quelle est la capitale du Brésil ?",
+  "choix": [
+   "Salvador",
+   "Rio de Janeiro",
+   "São Paulo",
+   "Brasília"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 55,
+  "categorie": "Géographie",
+  "difficulte": "moyen",
+  "question": "Quel département français porte le numéro 13 ?",
+  "choix": [
+   "Les Alpes-Maritimes",
+   "Le Rhône",
+   "La Gironde",
+   "Les Bouches-du-Rhône"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 56,
+  "categorie": "Géographie",
+  "difficulte": "moyen",
+  "question": "Quel est le plus petit pays du monde ?",
+  "choix": [
+   "Saint-Marin",
+   "Le Liechtenstein",
+   "Monaco",
+   "Le Vatican"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 57,
+  "categorie": "Géographie",
+  "difficulte": "moyen",
+  "question": "Dans quel pays se trouve la ville de Marrakech ?",
+  "choix": [
+   "Le Maroc",
+   "L'Égypte",
+   "L'Algérie",
+   "La Tunisie"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 58,
+  "categorie": "Géographie",
+  "difficulte": "difficile",
+  "question": "Quelle est la capitale du Kazakhstan ?",
+  "choix": [
+   "Bichkek",
+   "Tachkent",
+   "Astana",
+   "Almaty"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 59,
+  "categorie": "Géographie",
+  "difficulte": "difficile",
+  "question": "Quel est le lac le plus profond du monde ?",
+  "choix": [
+   "Le lac Tanganyika",
+   "Le lac Supérieur",
+   "Le lac Victoria",
+   "Le lac Baïkal"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 60,
+  "categorie": "Géographie",
+  "difficulte": "difficile",
+  "question": "Quel pays compte le plus de fuseaux horaires, territoires d'outre-mer compris ?",
+  "choix": [
+   "La Russie",
+   "La France",
+   "Les États-Unis",
+   "Le Royaume-Uni"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 61,
+  "categorie": "Géographie",
+  "difficulte": "difficile",
+  "question": "Quelle est la capitale de la Nouvelle-Zélande ?",
+  "choix": [
+   "Christchurch",
+   "Auckland",
+   "Wellington",
+   "Hamilton"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 62,
+  "categorie": "Géographie",
+  "difficulte": "difficile",
+  "question": "Quel détroit sépare l'Asie de l'Amérique ?",
+  "choix": [
+   "Le détroit de Béring",
+   "Le détroit de Magellan",
+   "Le détroit d'Ormuz",
+   "Le détroit de Gibraltar"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 63,
+  "categorie": "Géographie",
+  "difficulte": "difficile",
+  "question": "Quel est le point culminant de l'Afrique ?",
+  "choix": [
+   "Le mont Kenya",
+   "Le Kilimandjaro",
+   "Le Ras Dashen",
+   "Le mont Stanley"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 64,
+  "categorie": "Géographie",
+  "difficulte": "difficile",
+  "question": "Quelle est la capitale du Burkina Faso ?",
+  "choix": [
+   "Ouagadougou",
+   "Bobo-Dioulasso",
+   "Niamey",
+   "Bamako"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 65,
+  "categorie": "Géographie",
+  "difficulte": "difficile",
+  "question": "Quelle ville est la capitale de la Mongolie ?",
+  "choix": [
+   "Thimphou",
+   "Bichkek",
+   "Oulan-Bator",
+   "Katmandou"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 66,
+  "categorie": "Géographie",
+  "difficulte": "difficile",
+  "question": "Quel est le plus long fleuve d'Europe ?",
+  "choix": [
+   "Le Dniepr",
+   "La Volga",
+   "Le Danube",
+   "Le Rhin"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 67,
+  "categorie": "Géographie",
+  "difficulte": "difficile",
+  "question": "Dans quel pays se trouve l'essentiel de la Patagonie ?",
+  "choix": [
+   "Le Brésil",
+   "La Colombie",
+   "L'Argentine",
+   "Le Pérou"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 68,
+  "categorie": "Arts & Littérature",
+  "difficulte": "facile",
+  "question": "Qui a peint La Joconde ?",
+  "choix": [
+   "Botticelli",
+   "Léonard de Vinci",
+   "Michel-Ange",
+   "Raphaël"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 69,
+  "categorie": "Arts & Littérature",
+  "difficulte": "facile",
+  "question": "Qui a écrit « Les Misérables » ?",
+  "choix": [
+   "Gustave Flaubert",
+   "Victor Hugo",
+   "Émile Zola",
+   "Alexandre Dumas"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 70,
+  "categorie": "Arts & Littérature",
+  "difficulte": "facile",
+  "question": "Quel personnage d'Hergé est un jeune reporter accompagné de son chien Milou ?",
+  "choix": [
+   "Gaston",
+   "Spirou",
+   "Lucky Luke",
+   "Tintin"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 71,
+  "categorie": "Arts & Littérature",
+  "difficulte": "facile",
+  "question": "Qui a écrit « Le Petit Prince » ?",
+  "choix": [
+   "Marcel Pagnol",
+   "Antoine de Saint-Exupéry",
+   "Jules Verne",
+   "Albert Camus"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 72,
+  "categorie": "Arts & Littérature",
+  "difficulte": "facile",
+  "question": "Quel compositeur a écrit la Neuvième Symphonie et son « Hymne à la joie » ?",
+  "choix": [
+   "Chopin",
+   "Mozart",
+   "Bach",
+   "Beethoven"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 73,
+  "categorie": "Arts & Littérature",
+  "difficulte": "facile",
+  "question": "Dans quel musée parisien est exposée La Joconde ?",
+  "choix": [
+   "Le Centre Pompidou",
+   "Le musée d'Orsay",
+   "Le Louvre",
+   "Le Grand Palais"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 74,
+  "categorie": "Arts & Littérature",
+  "difficulte": "facile",
+  "question": "Qui a créé le détective Sherlock Holmes ?",
+  "choix": [
+   "Agatha Christie",
+   "Edgar Allan Poe",
+   "Charles Dickens",
+   "Arthur Conan Doyle"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 75,
+  "categorie": "Arts & Littérature",
+  "difficulte": "facile",
+  "question": "Qui a écrit la fable « Le Corbeau et le Renard » ?",
+  "choix": [
+   "Jean de La Fontaine",
+   "Voltaire",
+   "Charles Perrault",
+   "Molière"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 76,
+  "categorie": "Arts & Littérature",
+  "difficulte": "facile",
+  "question": "Quel héros gaulois de bande dessinée boit de la potion magique ?",
+  "choix": [
+   "Astérix",
+   "Gaston",
+   "Spirou",
+   "Tintin"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 77,
+  "categorie": "Arts & Littérature",
+  "difficulte": "facile",
+  "question": "Quel film d'animation Disney raconte l'histoire du lionceau Simba ?",
+  "choix": [
+   "Le Livre de la jungle",
+   "Tarzan",
+   "Le Roi lion",
+   "Bambi"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 78,
+  "categorie": "Arts & Littérature",
+  "difficulte": "facile",
+  "question": "Quel instrument de musique possède généralement 88 touches ?",
+  "choix": [
+   "Le xylophone",
+   "L'accordéon",
+   "Le piano",
+   "La harpe"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 79,
+  "categorie": "Arts & Littérature",
+  "difficulte": "moyen",
+  "question": "Qui a peint la série des « Nymphéas » ?",
+  "choix": [
+   "Édouard Manet",
+   "Claude Monet",
+   "Auguste Renoir",
+   "Paul Cézanne"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 80,
+  "categorie": "Arts & Littérature",
+  "difficulte": "moyen",
+  "question": "Qui a écrit « Le Tour du monde en quatre-vingts jours » ?",
+  "choix": [
+   "Victor Hugo",
+   "Jules Verne",
+   "Alexandre Dumas",
+   "H. G. Wells"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 81,
+  "categorie": "Arts & Littérature",
+  "difficulte": "moyen",
+  "question": "Quel peintre espagnol a peint « Guernica » ?",
+  "choix": [
+   "Pablo Picasso",
+   "Joan Miró",
+   "Francisco de Goya",
+   "Salvador Dalí"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 82,
+  "categorie": "Arts & Littérature",
+  "difficulte": "moyen",
+  "question": "Qui a écrit « Roméo et Juliette » ?",
+  "choix": [
+   "Molière",
+   "William Shakespeare",
+   "Jean Racine",
+   "Goethe"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 83,
+  "categorie": "Arts & Littérature",
+  "difficulte": "moyen",
+  "question": "Qui est l'auteur de la comédie « L'Avare » ?",
+  "choix": [
+   "Marivaux",
+   "Pierre Corneille",
+   "Jean Racine",
+   "Molière"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 84,
+  "categorie": "Arts & Littérature",
+  "difficulte": "moyen",
+  "question": "Quel sculpteur a réalisé « Le Penseur » ?",
+  "choix": [
+   "Camille Claudel",
+   "Auguste Rodin",
+   "Aristide Maillol",
+   "Michel-Ange"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 85,
+  "categorie": "Arts & Littérature",
+  "difficulte": "moyen",
+  "question": "Qui a peint le plafond de la chapelle Sixtine ?",
+  "choix": [
+   "Michel-Ange",
+   "Le Caravage",
+   "Léonard de Vinci",
+   "Raphaël"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 86,
+  "categorie": "Arts & Littérature",
+  "difficulte": "moyen",
+  "question": "À quel mouvement artistique est associé André Breton ?",
+  "choix": [
+   "Le cubisme",
+   "Le fauvisme",
+   "Le surréalisme",
+   "L'impressionnisme"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 87,
+  "categorie": "Arts & Littérature",
+  "difficulte": "moyen",
+  "question": "Qui a écrit « Les Fleurs du mal » ?",
+  "choix": [
+   "Arthur Rimbaud",
+   "Paul Verlaine",
+   "Charles Baudelaire",
+   "Stéphane Mallarmé"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 88,
+  "categorie": "Arts & Littérature",
+  "difficulte": "moyen",
+  "question": "Quel peintre s'est coupé une partie de l'oreille en 1888 ?",
+  "choix": [
+   "Henri de Toulouse-Lautrec",
+   "Vincent van Gogh",
+   "Paul Gauguin",
+   "Edvard Munch"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 89,
+  "categorie": "Arts & Littérature",
+  "difficulte": "moyen",
+  "question": "Qui a composé « Le Boléro » ?",
+  "choix": [
+   "Maurice Ravel",
+   "Erik Satie",
+   "Claude Debussy",
+   "Camille Saint-Saëns"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 90,
+  "categorie": "Arts & Littérature",
+  "difficulte": "moyen",
+  "question": "Quel film de Jean-Pierre Jeunet suit une jeune serveuse de Montmartre ?",
+  "choix": [
+   "Le Fabuleux Destin d'Amélie Poulain",
+   "Delicatessen",
+   "La Haine",
+   "Intouchables"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 91,
+  "categorie": "Arts & Littérature",
+  "difficulte": "moyen",
+  "question": "Dans « Les Trois Mousquetaires », quel jeune Gascon rejoint Athos, Porthos et Aramis ?",
+  "choix": [
+   "D'Artagnan",
+   "Cyrano",
+   "Rocambole",
+   "Fanfan la Tulipe"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 92,
+  "categorie": "Arts & Littérature",
+  "difficulte": "difficile",
+  "question": "Qui a écrit « À la recherche du temps perdu » ?",
+  "choix": [
+   "Louis-Ferdinand Céline",
+   "Romain Rolland",
+   "Marcel Proust",
+   "André Gide"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 93,
+  "categorie": "Arts & Littérature",
+  "difficulte": "difficile",
+  "question": "Quel peintre néerlandais a peint « La Jeune Fille à la perle » ?",
+  "choix": [
+   "Jan van Eyck",
+   "Rembrandt",
+   "Frans Hals",
+   "Johannes Vermeer"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 94,
+  "categorie": "Arts & Littérature",
+  "difficulte": "difficile",
+  "question": "Quel compositeur a écrit l'opéra « Carmen » ?",
+  "choix": [
+   "Georges Bizet",
+   "Jules Massenet",
+   "Giuseppe Verdi",
+   "Charles Gounod"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 95,
+  "categorie": "Arts & Littérature",
+  "difficulte": "difficile",
+  "question": "Quel sculpteur a conçu la statue de la Liberté ?",
+  "choix": [
+   "Auguste Bartholdi",
+   "Antoine Bourdelle",
+   "Gustave Eiffel",
+   "Auguste Rodin"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 96,
+  "categorie": "Arts & Littérature",
+  "difficulte": "difficile",
+  "question": "Quel écrivain français a reçu le prix Nobel de littérature en 1957 ?",
+  "choix": [
+   "Albert Camus",
+   "André Malraux",
+   "Jean-Paul Sartre",
+   "François Mauriac"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 97,
+  "categorie": "Arts & Littérature",
+  "difficulte": "difficile",
+  "question": "Quel romancier a créé le personnage de Julien Sorel ?",
+  "choix": [
+   "Émile Zola",
+   "Gustave Flaubert",
+   "Stendhal",
+   "Honoré de Balzac"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 98,
+  "categorie": "Arts & Littérature",
+  "difficulte": "difficile",
+  "question": "Quel architecte a conçu la pyramide du Louvre ?",
+  "choix": [
+   "Renzo Piano",
+   "Le Corbusier",
+   "Ieoh Ming Pei",
+   "Jean Nouvel"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 99,
+  "categorie": "Arts & Littérature",
+  "difficulte": "difficile",
+  "question": "Quel cinéaste a réalisé « Les Quatre Cents Coups » (1959) ?",
+  "choix": [
+   "Éric Rohmer",
+   "Jean-Luc Godard",
+   "Claude Chabrol",
+   "François Truffaut"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 100,
+  "categorie": "Arts & Littérature",
+  "difficulte": "difficile",
+  "question": "Quel peintre est l'auteur du « Radeau de la Méduse » ?",
+  "choix": [
+   "Gustave Courbet",
+   "Eugène Delacroix",
+   "Théodore Géricault",
+   "Jacques-Louis David"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 101,
+  "categorie": "Arts & Littérature",
+  "difficulte": "difficile",
+  "question": "Quel roman d'Émile Zola se déroule dans le monde des mineurs du Nord ?",
+  "choix": [
+   "La Bête humaine",
+   "Germinal",
+   "Nana",
+   "L'Assommoir"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 102,
+  "categorie": "Sport",
+  "difficulte": "facile",
+  "question": "Combien de joueurs compte une équipe de football sur le terrain ?",
+  "choix": [
+   "10",
+   "12",
+   "11",
+   "9"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 103,
+  "categorie": "Sport",
+  "difficulte": "facile",
+  "question": "Quel pays a remporté la Coupe du monde de football 2018 ?",
+  "choix": [
+   "Le Brésil",
+   "L'Allemagne",
+   "La France",
+   "La Croatie"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 104,
+  "categorie": "Sport",
+  "difficulte": "facile",
+  "question": "Dans quel sport utilise-t-on un volant ?",
+  "choix": [
+   "Le badminton",
+   "Le tennis de table",
+   "Le squash",
+   "Le tennis"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 105,
+  "categorie": "Sport",
+  "difficulte": "facile",
+  "question": "Quelle course cycliste se termine traditionnellement sur les Champs-Élysées ?",
+  "choix": [
+   "Paris-Roubaix",
+   "Le Tour d'Espagne",
+   "Le Tour de France",
+   "Le Tour d'Italie"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 106,
+  "categorie": "Sport",
+  "difficulte": "facile",
+  "question": "Quelle ville a accueilli les Jeux olympiques d'été de 2024 ?",
+  "choix": [
+   "Los Angeles",
+   "Londres",
+   "Tokyo",
+   "Paris"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 107,
+  "categorie": "Sport",
+  "difficulte": "facile",
+  "question": "Combien de temps dure un match de football réglementaire, hors arrêts de jeu ?",
+  "choix": [
+   "90 minutes",
+   "80 minutes",
+   "60 minutes",
+   "100 minutes"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 108,
+  "categorie": "Sport",
+  "difficulte": "facile",
+  "question": "Dans quel sport s'illustre Teddy Riner ?",
+  "choix": [
+   "La boxe",
+   "Le judo",
+   "Le karaté",
+   "La lutte"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 109,
+  "categorie": "Sport",
+  "difficulte": "facile",
+  "question": "Combien de cases compte un échiquier ?",
+  "choix": [
+   "81",
+   "49",
+   "100",
+   "64"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 110,
+  "categorie": "Sport",
+  "difficulte": "facile",
+  "question": "Quel sprinteur jamaïcain détient le record du monde du 100 mètres ?",
+  "choix": [
+   "Usain Bolt",
+   "Yohan Blake",
+   "Asafa Powell",
+   "Carl Lewis"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 111,
+  "categorie": "Sport",
+  "difficulte": "facile",
+  "question": "Dans quelle discipline Simone Biles est-elle une championne ?",
+  "choix": [
+   "La gymnastique",
+   "Le tennis",
+   "L'athlétisme",
+   "La natation"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 112,
+  "categorie": "Sport",
+  "difficulte": "moyen",
+  "question": "Combien de points rapporte un essai transformé au rugby à XV ?",
+  "choix": [
+   "3",
+   "7",
+   "5",
+   "6"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 113,
+  "categorie": "Sport",
+  "difficulte": "moyen",
+  "question": "Quel tournoi du Grand Chelem se joue sur terre battue ?",
+  "choix": [
+   "Wimbledon",
+   "L'Open d'Australie",
+   "Roland-Garros",
+   "L'US Open"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 114,
+  "categorie": "Sport",
+  "difficulte": "moyen",
+  "question": "Quel joueur a remporté Roland-Garros à quatorze reprises ?",
+  "choix": [
+   "Novak Djokovic",
+   "Rafael Nadal",
+   "Roger Federer",
+   "Björn Borg"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 115,
+  "categorie": "Sport",
+  "difficulte": "moyen",
+  "question": "Combien de joueurs une équipe de basket aligne-t-elle sur le terrain ?",
+  "choix": [
+   "5",
+   "6",
+   "7",
+   "4"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 116,
+  "categorie": "Sport",
+  "difficulte": "moyen",
+  "question": "Dans quel pays sont nés les Jeux olympiques antiques ?",
+  "choix": [
+   "L'Italie",
+   "La Turquie",
+   "La Grèce",
+   "L'Égypte"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 117,
+  "categorie": "Sport",
+  "difficulte": "moyen",
+  "question": "Quel nageur détient le record de médailles d'or olympiques ?",
+  "choix": [
+   "Mark Spitz",
+   "Ryan Lochte",
+   "Michael Phelps",
+   "Ian Thorpe"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 118,
+  "categorie": "Sport",
+  "difficulte": "moyen",
+  "question": "Quel club de football joue ses matchs à domicile au Parc des Princes ?",
+  "choix": [
+   "L'Olympique lyonnais",
+   "Le Paris FC",
+   "L'Olympique de Marseille",
+   "Le Paris Saint-Germain"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 119,
+  "categorie": "Sport",
+  "difficulte": "moyen",
+  "question": "En quelle année la France a-t-elle remporté sa première Coupe du monde de football ?",
+  "choix": [
+   "2006",
+   "1984",
+   "2018",
+   "1998"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 120,
+  "categorie": "Sport",
+  "difficulte": "moyen",
+  "question": "Combien de trous compte un parcours de golf standard ?",
+  "choix": [
+   "9",
+   "12",
+   "24",
+   "18"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 121,
+  "categorie": "Sport",
+  "difficulte": "moyen",
+  "question": "Quelle est la distance officielle d'un marathon ?",
+  "choix": [
+   "42,195 km",
+   "45,5 km",
+   "42 km",
+   "40 km"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 122,
+  "categorie": "Sport",
+  "difficulte": "moyen",
+  "question": "Qui est considéré comme le fondateur des Jeux olympiques modernes ?",
+  "choix": [
+   "Pierre de Coubertin",
+   "Henri Delaunay",
+   "Jacques Rogge",
+   "Jules Rimet"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 123,
+  "categorie": "Sport",
+  "difficulte": "moyen",
+  "question": "Combien de joueurs une équipe de volley-ball aligne-t-elle sur le terrain ?",
+  "choix": [
+   "6",
+   "5",
+   "7",
+   "8"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 124,
+  "categorie": "Sport",
+  "difficulte": "moyen",
+  "question": "Quel pilote a égalé le record de sept titres mondiaux de Formule 1 de Michael Schumacher ?",
+  "choix": [
+   "Alain Prost",
+   "Lewis Hamilton",
+   "Sebastian Vettel",
+   "Ayrton Senna"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 125,
+  "categorie": "Sport",
+  "difficulte": "difficile",
+  "question": "Quel pays a remporté la première Coupe du monde de football en 1930 ?",
+  "choix": [
+   "L'Italie",
+   "Le Brésil",
+   "L'Uruguay",
+   "L'Argentine"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 126,
+  "categorie": "Sport",
+  "difficulte": "difficile",
+  "question": "Quel cycliste français a remporté son cinquième Tour de France en 1985 ?",
+  "choix": [
+   "Laurent Fignon",
+   "Bernard Hinault",
+   "Raymond Poulidor",
+   "Jacques Anquetil"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 127,
+  "categorie": "Sport",
+  "difficulte": "difficile",
+  "question": "En quelle année ont eu lieu les premiers Jeux olympiques modernes ?",
+  "choix": [
+   "1900",
+   "1896",
+   "1924",
+   "1886"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 128,
+  "categorie": "Sport",
+  "difficulte": "difficile",
+  "question": "Quelle ville française a accueilli les Jeux olympiques d'hiver de 1992 ?",
+  "choix": [
+   "Grenoble",
+   "Annecy",
+   "Albertville",
+   "Chamonix"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 129,
+  "categorie": "Sport",
+  "difficulte": "difficile",
+  "question": "Quel joueur français a remporté le Ballon d'or 2022 ?",
+  "choix": [
+   "Antoine Griezmann",
+   "N'Golo Kanté",
+   "Karim Benzema",
+   "Kylian Mbappé"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 130,
+  "categorie": "Sport",
+  "difficulte": "difficile",
+  "question": "Combien de sets gagnants faut-il pour remporter un match masculin en Grand Chelem ?",
+  "choix": [
+   "3",
+   "2",
+   "4",
+   "5"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 131,
+  "categorie": "Sport",
+  "difficulte": "difficile",
+  "question": "Dans quel sport décerne-t-on la coupe Stanley ?",
+  "choix": [
+   "Le hockey sur glace",
+   "Le football américain",
+   "Le baseball",
+   "Le basket-ball"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 132,
+  "categorie": "Sport",
+  "difficulte": "difficile",
+  "question": "Quelle nation a remporté le plus de Coupes du monde de football masculines ?",
+  "choix": [
+   "Le Brésil",
+   "L'Italie",
+   "L'Allemagne",
+   "L'Argentine"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 133,
+  "categorie": "Sciences",
+  "difficulte": "facile",
+  "question": "Quelle planète est surnommée la planète rouge ?",
+  "choix": [
+   "Mars",
+   "Saturne",
+   "Jupiter",
+   "Vénus"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 134,
+  "categorie": "Sciences",
+  "difficulte": "facile",
+  "question": "Quelle est la formule chimique de l'eau ?",
+  "choix": [
+   "O2",
+   "CO2",
+   "NaCl",
+   "H2O"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 135,
+  "categorie": "Sciences",
+  "difficulte": "facile",
+  "question": "Combien de pattes possède une araignée ?",
+  "choix": [
+   "10",
+   "8",
+   "6",
+   "12"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 136,
+  "categorie": "Sciences",
+  "difficulte": "facile",
+  "question": "Quel gaz les plantes absorbent-elles pour la photosynthèse ?",
+  "choix": [
+   "Le dioxyde de carbone",
+   "L'oxygène",
+   "L'azote",
+   "L'hélium"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 137,
+  "categorie": "Sciences",
+  "difficulte": "facile",
+  "question": "Quel organe pompe le sang dans le corps humain ?",
+  "choix": [
+   "Le cœur",
+   "Les reins",
+   "Le foie",
+   "Les poumons"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 138,
+  "categorie": "Sciences",
+  "difficulte": "facile",
+  "question": "À quelle température l'eau bout-elle au niveau de la mer ?",
+  "choix": [
+   "120 °C",
+   "90 °C",
+   "80 °C",
+   "100 °C"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 139,
+  "categorie": "Sciences",
+  "difficulte": "facile",
+  "question": "Quelle est la planète la plus proche du Soleil ?",
+  "choix": [
+   "Mars",
+   "Mercure",
+   "La Terre",
+   "Vénus"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 140,
+  "categorie": "Sciences",
+  "difficulte": "facile",
+  "question": "Quelle est la plus grande planète du système solaire ?",
+  "choix": [
+   "Jupiter",
+   "Uranus",
+   "Saturne",
+   "Neptune"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 141,
+  "categorie": "Sciences",
+  "difficulte": "facile",
+  "question": "Quel est le plus grand mammifère du monde ?",
+  "choix": [
+   "La baleine bleue",
+   "La girafe",
+   "L'éléphant d'Afrique",
+   "Le cachalot"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 142,
+  "categorie": "Sciences",
+  "difficulte": "facile",
+  "question": "Quel est l'animal terrestre le plus rapide ?",
+  "choix": [
+   "Le guépard",
+   "Le lion",
+   "Le cheval",
+   "L'antilope"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 143,
+  "categorie": "Sciences",
+  "difficulte": "facile",
+  "question": "Combien de planètes compte le système solaire ?",
+  "choix": [
+   "7",
+   "9",
+   "10",
+   "8"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 144,
+  "categorie": "Sciences",
+  "difficulte": "moyen",
+  "question": "Quel est le symbole chimique de l'or ?",
+  "choix": [
+   "Au",
+   "Or",
+   "Fe",
+   "Ag"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 145,
+  "categorie": "Sciences",
+  "difficulte": "moyen",
+  "question": "Combien d'os compte le squelette d'un adulte ?",
+  "choix": [
+   "306",
+   "186",
+   "206",
+   "256"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 146,
+  "categorie": "Sciences",
+  "difficulte": "moyen",
+  "question": "Quel scientifique a formulé la théorie de la relativité ?",
+  "choix": [
+   "Albert Einstein",
+   "Max Planck",
+   "Isaac Newton",
+   "Niels Bohr"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 147,
+  "categorie": "Sciences",
+  "difficulte": "moyen",
+  "question": "Qui a découvert la pénicilline ?",
+  "choix": [
+   "Robert Koch",
+   "Louis Pasteur",
+   "Marie Curie",
+   "Alexander Fleming"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 148,
+  "categorie": "Sciences",
+  "difficulte": "moyen",
+  "question": "Quelle est la vitesse approximative de la lumière dans le vide ?",
+  "choix": [
+   "30 000 km/s",
+   "3 000 000 km/s",
+   "3 000 km/s",
+   "300 000 km/s"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 149,
+  "categorie": "Sciences",
+  "difficulte": "moyen",
+  "question": "Combien de chromosomes possède une cellule humaine normale ?",
+  "choix": [
+   "48",
+   "23",
+   "46",
+   "44"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 150,
+  "categorie": "Sciences",
+  "difficulte": "moyen",
+  "question": "Quel élément chimique a pour symbole Fe ?",
+  "choix": [
+   "Le phosphore",
+   "Le fluor",
+   "Le francium",
+   "Le fer"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 151,
+  "categorie": "Sciences",
+  "difficulte": "moyen",
+  "question": "Quelle particule porte une charge électrique négative ?",
+  "choix": [
+   "Le neutron",
+   "L'électron",
+   "Le photon",
+   "Le proton"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 152,
+  "categorie": "Sciences",
+  "difficulte": "moyen",
+  "question": "Quelle unité mesure la résistance électrique ?",
+  "choix": [
+   "Le volt",
+   "Le watt",
+   "L'ohm",
+   "L'ampère"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 153,
+  "categorie": "Sciences",
+  "difficulte": "moyen",
+  "question": "Quelle est la formule chimique du sel de table ?",
+  "choix": [
+   "NaOH",
+   "CaCO3",
+   "NaCl",
+   "KCl"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 154,
+  "categorie": "Sciences",
+  "difficulte": "moyen",
+  "question": "Quel métal est liquide à température ambiante ?",
+  "choix": [
+   "Le plomb",
+   "Le zinc",
+   "L'étain",
+   "Le mercure"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 155,
+  "categorie": "Sciences",
+  "difficulte": "difficile",
+  "question": "Quel est l'élément chimique le plus abondant dans l'Univers ?",
+  "choix": [
+   "L'hydrogène",
+   "L'oxygène",
+   "Le carbone",
+   "L'hélium"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 156,
+  "categorie": "Sciences",
+  "difficulte": "difficile",
+  "question": "Quelle scientifique a reçu deux prix Nobel dans deux sciences différentes ?",
+  "choix": [
+   "Rosalind Franklin",
+   "Irène Joliot-Curie",
+   "Marie Curie",
+   "Lise Meitner"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 157,
+  "categorie": "Sciences",
+  "difficulte": "difficile",
+  "question": "Quel est le numéro atomique du carbone ?",
+  "choix": [
+   "6",
+   "8",
+   "12",
+   "14"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 158,
+  "categorie": "Sciences",
+  "difficulte": "difficile",
+  "question": "Combien de temps met environ la lumière du Soleil pour atteindre la Terre ?",
+  "choix": [
+   "Environ 8 minutes",
+   "Environ 1 heure",
+   "Environ 8 secondes",
+   "Environ 1 seconde"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 159,
+  "categorie": "Sciences",
+  "difficulte": "difficile",
+  "question": "Comment s'appelle le plus grand volcan connu du système solaire, situé sur Mars ?",
+  "choix": [
+   "Valles Marineris",
+   "Tharsis Tholus",
+   "Olympus Mons",
+   "Mauna Kea"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 160,
+  "categorie": "Sciences",
+  "difficulte": "difficile",
+  "question": "Quel savant a établi les lois de l'hérédité en étudiant des petits pois ?",
+  "choix": [
+   "Gregor Mendel",
+   "Louis Pasteur",
+   "Charles Darwin",
+   "Jean-Baptiste Lamarck"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 161,
+  "categorie": "Sciences",
+  "difficulte": "difficile",
+  "question": "Quel organe produit l'insuline ?",
+  "choix": [
+   "Le foie",
+   "La thyroïde",
+   "Le pancréas",
+   "La rate"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 162,
+  "categorie": "Sciences",
+  "difficulte": "difficile",
+  "question": "Quel physicien a énoncé le principe d'incertitude ?",
+  "choix": [
+   "Enrico Fermi",
+   "Erwin Schrödinger",
+   "Paul Dirac",
+   "Werner Heisenberg"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 163,
+  "categorie": "Sciences",
+  "difficulte": "difficile",
+  "question": "Quelle est la couche de l'atmosphère la plus proche du sol ?",
+  "choix": [
+   "La troposphère",
+   "La stratosphère",
+   "La mésosphère",
+   "La thermosphère"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 164,
+  "categorie": "Sciences",
+  "difficulte": "difficile",
+  "question": "Quel gaz compose environ 78 % de l'air que nous respirons ?",
+  "choix": [
+   "Le dioxyde de carbone",
+   "L'oxygène",
+   "L'azote",
+   "L'argon"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 165,
+  "categorie": "Actualité",
+  "difficulte": "facile",
+  "question": "Quelle cathédrale parisienne a rouvert au public en décembre 2024, cinq ans après son incendie ?",
+  "choix": [
+   "Saint-Sulpice",
+   "Le Sacré-Cœur",
+   "Notre-Dame de Paris",
+   "La Sainte-Chapelle"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 166,
+  "categorie": "Actualité",
+  "difficulte": "facile",
+  "question": "Quel pays a remporté la Coupe du monde de football 2022 ?",
+  "choix": [
+   "Le Maroc",
+   "L'Argentine",
+   "La France",
+   "La Croatie"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 167,
+  "categorie": "Actualité",
+  "difficulte": "facile",
+  "question": "Quel pays a quitté l'Union européenne en 2020 ?",
+  "choix": [
+   "La Norvège",
+   "La Grèce",
+   "Le Royaume-Uni",
+   "La Suisse"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 168,
+  "categorie": "Actualité",
+  "difficulte": "facile",
+  "question": "Quelle entreprise a créé l'assistant conversationnel ChatGPT ?",
+  "choix": [
+   "Apple",
+   "Google",
+   "Meta",
+   "OpenAI"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 169,
+  "categorie": "Actualité",
+  "difficulte": "facile",
+  "question": "Quel réseau social a été renommé « X » en 2023 ?",
+  "choix": [
+   "Snapchat",
+   "Instagram",
+   "Twitter",
+   "Facebook"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 170,
+  "categorie": "Actualité",
+  "difficulte": "facile",
+  "question": "Quel pays a organisé la Coupe du monde de football 2022 ?",
+  "choix": [
+   "L'Arabie saoudite",
+   "La Russie",
+   "Les Émirats arabes unis",
+   "Le Qatar"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 171,
+  "categorie": "Actualité",
+  "difficulte": "moyen",
+  "question": "Quel nageur français a remporté quatre médailles d'or individuelles aux JO de Paris 2024 ?",
+  "choix": [
+   "Maxime Grousset",
+   "Léon Marchand",
+   "Florent Manaudou",
+   "Yannick Agnel"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 172,
+  "categorie": "Actualité",
+  "difficulte": "moyen",
+  "question": "Quelle ville accueillera les Jeux olympiques d'été de 2028 ?",
+  "choix": [
+   "Madrid",
+   "Rome",
+   "Los Angeles",
+   "Brisbane"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 173,
+  "categorie": "Actualité",
+  "difficulte": "moyen",
+  "question": "Où se dérouleront les Jeux olympiques d'hiver de 2030 ?",
+  "choix": [
+   "Dans les Alpes françaises",
+   "Dans les Pyrénées",
+   "À Milan et Cortina",
+   "À Salt Lake City"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 174,
+  "categorie": "Actualité",
+  "difficulte": "moyen",
+  "question": "Quel pays a organisé la Coupe du monde de rugby 2023 ?",
+  "choix": [
+   "L'Afrique du Sud",
+   "L'Angleterre",
+   "La France",
+   "La Nouvelle-Zélande"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 175,
+  "categorie": "Actualité",
+  "difficulte": "moyen",
+  "question": "Quelle équipe a remporté la Coupe du monde de rugby 2023 ?",
+  "choix": [
+   "L'Irlande",
+   "L'Afrique du Sud",
+   "La France",
+   "La Nouvelle-Zélande"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 176,
+  "categorie": "Actualité",
+  "difficulte": "moyen",
+  "question": "Quel programme de la NASA vise à renvoyer des humains sur la Lune ?",
+  "choix": [
+   "Gemini",
+   "Artemis",
+   "Mercury",
+   "Apollo"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 177,
+  "categorie": "Actualité",
+  "difficulte": "moyen",
+  "question": "Quelle chanteuse a interprété « L'Hymne à l'amour » sur la tour Eiffel lors de l'ouverture des JO 2024 ?",
+  "choix": [
+   "Lady Gaga",
+   "Aya Nakamura",
+   "Céline Dion",
+   "Mylène Farmer"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 178,
+  "categorie": "Actualité",
+  "difficulte": "moyen",
+  "question": "Quel télescope spatial, lancé fin 2021, succède à Hubble ?",
+  "choix": [
+   "Chandra",
+   "James Webb",
+   "Spitzer",
+   "Kepler"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 179,
+  "categorie": "Actualité",
+  "difficulte": "moyen",
+  "question": "Quelle équipe a remporté l'Euro de football 2024 ?",
+  "choix": [
+   "La France",
+   "L'Espagne",
+   "L'Angleterre",
+   "L'Allemagne"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 180,
+  "categorie": "Actualité",
+  "difficulte": "moyen",
+  "question": "Quel pays est devenu le plus peuplé du monde en 2023 ?",
+  "choix": [
+   "L'Inde",
+   "Les États-Unis",
+   "La Chine",
+   "L'Indonésie"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 181,
+  "categorie": "Actualité",
+  "difficulte": "moyen",
+  "question": "Dans quelle ville japonaise s'est tenue l'Exposition universelle de 2025 ?",
+  "choix": [
+   "Tokyo",
+   "Kyoto",
+   "Osaka",
+   "Nagoya"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 182,
+  "categorie": "Actualité",
+  "difficulte": "difficile",
+  "question": "Quelle ville accueillera les Jeux olympiques d'été de 2032 ?",
+  "choix": [
+   "Brisbane",
+   "Los Angeles",
+   "Doha",
+   "Berlin"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 183,
+  "categorie": "Actualité",
+  "difficulte": "difficile",
+  "question": "Quel pays est devenu le 32e membre de l'OTAN en 2024 ?",
+  "choix": [
+   "L'Autriche",
+   "La Finlande",
+   "L'Ukraine",
+   "La Suède"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 184,
+  "categorie": "Actualité",
+  "difficulte": "difficile",
+  "question": "En 2024, quel pays est devenu le premier à inscrire la liberté de recourir à l'IVG dans sa Constitution ?",
+  "choix": [
+   "L'Espagne",
+   "L'Irlande",
+   "La France",
+   "La Belgique"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 185,
+  "categorie": "Actualité",
+  "difficulte": "difficile",
+  "question": "Quel pays a accueilli l'Euro de football 2024 ?",
+  "choix": [
+   "L'Italie",
+   "La France",
+   "L'Allemagne",
+   "L'Angleterre"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 186,
+  "categorie": "Actualité",
+  "difficulte": "difficile",
+  "question": "Quel pays européen a rejoint l'OTAN en 2023 ?",
+  "choix": [
+   "L'Irlande",
+   "La Suède",
+   "La Finlande",
+   "La Suisse"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 187,
+  "categorie": "Logique",
+  "difficulte": "facile",
+  "question": "Quel nombre complète la suite : 2, 4, 8, 16, … ?",
+  "choix": [
+   "32",
+   "20",
+   "24",
+   "18"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 188,
+  "categorie": "Logique",
+  "difficulte": "facile",
+  "question": "Quel nombre complète la suite : 1, 4, 9, 16, 25, … ?",
+  "choix": [
+   "30",
+   "35",
+   "49",
+   "36"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 189,
+  "categorie": "Logique",
+  "difficulte": "facile",
+  "question": "Combien font 7 × 8 ?",
+  "choix": [
+   "56",
+   "54",
+   "48",
+   "64"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 190,
+  "categorie": "Logique",
+  "difficulte": "facile",
+  "question": "Quelle lettre vient ensuite : A, C, E, G, … ?",
+  "choix": [
+   "K",
+   "I",
+   "H",
+   "J"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 191,
+  "categorie": "Logique",
+  "difficulte": "facile",
+  "question": "Combien de faces possède un cube ?",
+  "choix": [
+   "8",
+   "4",
+   "12",
+   "6"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 192,
+  "categorie": "Logique",
+  "difficulte": "facile",
+  "question": "Combien font 15 % de 200 ?",
+  "choix": [
+   "35",
+   "20",
+   "30",
+   "15"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 193,
+  "categorie": "Logique",
+  "difficulte": "facile",
+  "question": "Un train part à 14 h 45 et le trajet dure 2 h 30. À quelle heure arrive-t-il ?",
+  "choix": [
+   "16 h 15",
+   "17 h 15",
+   "17 h 45",
+   "16 h 75"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 194,
+  "categorie": "Logique",
+  "difficulte": "moyen",
+  "question": "Quel nombre complète la suite : 1, 1, 2, 3, 5, 8, … ?",
+  "choix": [
+   "13",
+   "16",
+   "12",
+   "11"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 195,
+  "categorie": "Logique",
+  "difficulte": "moyen",
+  "question": "Un fermier a 17 moutons. Tous sauf 9 s'enfuient. Combien lui en reste-t-il ?",
+  "choix": [
+   "17",
+   "9",
+   "0",
+   "8"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 196,
+  "categorie": "Logique",
+  "difficulte": "moyen",
+  "question": "Combien de mois de l'année comptent au moins 28 jours ?",
+  "choix": [
+   "12",
+   "2",
+   "6",
+   "1"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 197,
+  "categorie": "Logique",
+  "difficulte": "moyen",
+  "question": "Si aujourd'hui est mercredi, quel jour serons-nous dans 10 jours ?",
+  "choix": [
+   "Samedi",
+   "Vendredi",
+   "Dimanche",
+   "Jeudi"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 198,
+  "categorie": "Logique",
+  "difficulte": "moyen",
+  "question": "Pendant une course, vous doublez le deuxième. Quelle est votre position ?",
+  "choix": [
+   "Troisième",
+   "Deuxième",
+   "Dernier",
+   "Premier"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 199,
+  "categorie": "Logique",
+  "difficulte": "moyen",
+  "question": "Quel nombre complète la suite : 2, 3, 5, 7, 11, … ?",
+  "choix": [
+   "13",
+   "14",
+   "12",
+   "15"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 200,
+  "categorie": "Logique",
+  "difficulte": "moyen",
+  "question": "Le père de Marie a cinq filles : Lala, Lélé, Lili, Lolo et… ?",
+  "choix": [
+   "Lilou",
+   "Lyly",
+   "Marie",
+   "Lulu"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 201,
+  "categorie": "Logique",
+  "difficulte": "moyen",
+  "question": "Quel est le plus petit nombre premier ?",
+  "choix": [
+   "2",
+   "0",
+   "1",
+   "3"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 202,
+  "categorie": "Logique",
+  "difficulte": "difficile",
+  "question": "Si 3 chats attrapent 3 souris en 3 minutes, combien de chats faut-il pour attraper 100 souris en 100 minutes ?",
+  "choix": [
+   "300",
+   "100",
+   "33",
+   "3"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 203,
+  "categorie": "Logique",
+  "difficulte": "difficile",
+  "question": "Une batte et une balle coûtent 1,10 € au total. La batte coûte 1 € de plus que la balle. Combien coûte la balle ?",
+  "choix": [
+   "0,05 €",
+   "0,15 €",
+   "0,10 €",
+   "0,01 €"
+  ],
+  "reponse": 0
+ },
+ {
+  "id": 204,
+  "categorie": "Logique",
+  "difficulte": "difficile",
+  "question": "Un nénuphar double de surface chaque jour et couvre l'étang en 30 jours. En combien de jours en couvrait-il la moitié ?",
+  "choix": [
+   "25",
+   "15",
+   "29",
+   "20"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 205,
+  "categorie": "Logique",
+  "difficulte": "difficile",
+  "question": "Quel nombre complète la suite : 3, 6, 11, 18, 27, … ?",
+  "choix": [
+   "40",
+   "35",
+   "36",
+   "38"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 206,
+  "categorie": "Logique",
+  "difficulte": "difficile",
+  "question": "Si 5 machines fabriquent 5 objets en 5 minutes, combien de temps faut-il à 100 machines pour fabriquer 100 objets ?",
+  "choix": [
+   "20 minutes",
+   "1 minute",
+   "5 minutes",
+   "100 minutes"
+  ],
+  "reponse": 2
+ },
+ {
+  "id": 207,
+  "categorie": "Logique",
+  "difficulte": "difficile",
+  "question": "Une horloge sonne 6 coups en 5 secondes. Combien de secondes lui faut-il pour sonner 12 coups ?",
+  "choix": [
+   "15 secondes",
+   "11 secondes",
+   "12 secondes",
+   "10 secondes"
+  ],
+  "reponse": 1
+ },
+ {
+  "id": 208,
+  "categorie": "Logique",
+  "difficulte": "difficile",
+  "question": "Combien de fois peut-on soustraire 5 de 25 ?",
+  "choix": [
+   "5 fois",
+   "4 fois",
+   "6 fois",
+   "Une seule fois"
+  ],
+  "reponse": 3
+ },
+ {
+  "id": 209,
+  "categorie": "Logique",
+  "difficulte": "difficile",
+  "question": "Quel nombre complète la suite : 1, 2, 6, 24, 120, … ?",
+  "choix": [
+   "720",
+   "144",
+   "600",
+   "240"
+  ],
+  "reponse": 0
+ }
+]
