@@ -51,6 +51,11 @@ Les WebSockets sont supportés nativement par Render et Railway.
 
 ### Render
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/RAILOVER/douzecoupdemidijeu)
+
+Le fichier `render.yaml` configure tout (plan gratuit, `npm install`, `npm start`, `/health`).
+Cliquez le bouton, connectez GitHub, puis **Apply**. Ou à la main :
+
 1. Poussez le projet sur GitHub.
 2. Render → **New → Web Service** → choisissez le dépôt.
 3. Runtime `Node`, Build command `npm install`, Start command `npm start`.
